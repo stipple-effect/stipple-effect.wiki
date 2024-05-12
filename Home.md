@@ -3,4 +3,4 @@
 
 * About
 * Features
-* Scripting
+* [Scripting](https://github.com/jbunke/stipple-effect/wiki/Scripting)
