@@ -1,6 +1,4 @@
-## Scripting
-
-Scripts in _Stipple Effect_ are written in my own scripting language, _DeltaScript_, and saved with the file extension `.ses`. _DeltaScript_ has a very simple syntax and will feel familiar to anyone with a substantial amount of programming experience. You can read find its documentation [here]().
+Scripts in _Stipple Effect_ are written in my own scripting language, _DeltaScript_, and saved with the file extension `.ses`. _DeltaScript_ has a very simple syntax and will feel familiar to anyone with substantial programming experience. You can read find its documentation [here]().
 
 Users can write custom scripts for the following contexts:
 
