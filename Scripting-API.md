@@ -7,7 +7,7 @@ This represents a Stipple Effect project, which is internally represented by the
 ### `layer`
 This represents a layer of a Stipple Effect project. Internally, the `layer` type is represented by objects of the record [`LayerRep`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/util/LayerRep.java). `LayerRep` stores an immutable reference to the project that contains the layer, and to its layer index. This means that a `layer` reference in script can be "spoiled" - i.e. cease to refer to the same layer or no longer refer to a valid layer at all - if the number of layers in the project are changed, or if the order of the layers in the project is changed.
 
-# Getter functions
+# Getter functions i.e. native function call expressions
 ## Project
 ### `$get_project() -> project`
 TODO
@@ -73,12 +73,56 @@ TODO
 TODO
 
 ## Color
+### `$get_primary() -> color`
+TODO
+
+### `$get_secondary() -> color`
+TODO
+
+### `$get_pal() -> color{}`
+TODO
+
+### `$has_pal() -> bool`
+TODO
+
+### `$hsv(float h, float s, float v, int a) -> color`
+TODO
+
+### `$hsv(float h, float s, float v) -> color`
+TODO
+
+### `$hue(color) -> float`
+TODO
+
+### `$sat(color) -> float`
+TODO
+
+### `$value(color) -> float`
 TODO
 
 ## Selection
+### `$is_selected(project, int x, int y) -> bool`
 TODO
 
-# Setter functions
+### `$get_selection(project) -> int[]{}`
+TODO
+
+### `$has_selection(project) -> bool`
+TODO
+
+### `$outline(int[]{} selection, int[] side_mask) -> int[]{}`
+TODO
+
+### `$single_outline(int[]{} selection, int border_px) -> int[]{}`
+TODO
+
+### `$double_outline(int[]{} selection, int border_px) -> int[]{}`
+TODO
+
+### `$get_side_mask() -> int[]`
+TODO
+
+# Setter functions i.e. native function call statements
 ## Project
 TODO
 
