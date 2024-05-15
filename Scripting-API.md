@@ -161,48 +161,159 @@ TODO
 
 # Setter functions i.e. native function call statements
 ## Project
-`$save(project);`
-`$resize(project, int w, int h);`
-`$pad(project, int l, int r, int t, int b);`
-`$stitch(project, int dim, bool horizontal);`
-`$split_px(project, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);`
-`$split(project, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);`
-`$new_project(int w, int h);`
-`$flatten(project);`
+```js
+$save(project);
+```
+TODO
+```js
+$resize(project, int w, int h);
+```
+TODO
+```js
+$pad(project, int l, int r, int t, int b);
+```
+TODO
+```js
+$stitch(project, int dim, bool horizontal);
+```
+TODO
+```js
+$split_px(project, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);
+```
+TODO
+```js
+$split(project, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);
+```
+TODO
+```js
+$new_project(int w, int h);
+```
+TODO
+```js
+$flatten(project);
+```
+TODO
 
 ## Layer
-`$link_frames(layer);`
-`$unlink_frames(layer);`
-`$disable_layer(layer);`
-`$enable_layer(layer);`
-`$set_layer_index(project, int index);`
-`$add_layer(project);`
-`$duplicate_layer(project);`
-`$remove_layer(project);`
-`$move_layer_down(project);`
-`$move_layer_up(project);`
-`$merge_with_below(project);`
-`$set_opacity(layer, float opacity);`
+```js
+$link_frames(layer);
+```
+TODO
+```js
+$unlink_frames(layer);
+```
+TODO
+```js
+$disable_layer(layer);
+```
+TODO
+```js
+$enable_layer(layer);
+```
+TODO
+```js
+$set_layer_index(project, int index);
+```
+TODO
+```js
+$add_layer(project);
+```
+TODO
+```js
+$duplicate_layer(project);
+```
+TODO
+```js
+$remove_layer(project);
+```
+TODO
+```js
+$move_layer_down(project);
+```
+TODO
+```js
+$move_layer_up(project);
+```
+TODO
+```js
+$merge_with_below(project);
+```
+TODO
+```js
+$set_opacity(layer, float opacity);
+```
+TODO
 
 ## Frame
-`$set_frame_content(layer, int index, image content);`
-`$edit_frame(layer, int index, image drawn);`
-`$wipe_frame(layer, int index);`
-`$set_frame_index(project, int index);`
-`$add_frame(project);`
-`$duplicate_frame(project);`
-`$remove_frame(project);`
-`$move_frame_back(project);`
-`$move_frame_forward(project);`
+```js
+$set_frame_content(layer, int index, image content);
+```
+TODO
+```js
+$edit_frame(layer, int index, image drawn);
+```
+TODO
+```js
+$wipe_frame(layer, int index);
+```
+TODO
+```js
+$set_frame_index(project, int index);
+```
+TODO
+```js
+$add_frame(project);
+```
+TODO
+```js
+$duplicate_frame(project);
+```
+TODO
+```js
+$remove_frame(project);
+```
+TODO
+```js
+$move_frame_back(project);
+```
+TODO
+```js
+$move_frame_forward(project);
+```
+TODO
 
 ## Color
-`$set_primary(color);`
-`$set_secondary(color);`
-`$new_pal(color{}, string name);`
+```js
+$set_primary(color);
+```
+TODO
+```js
+$set_secondary(color);
+```
+TODO
+```js
+$new_pal(color{}, string name);
+```
+TODO
 
 ## Selection
-`$set_selection(project, int[]{} selection);`
-`$select_all(project);`
-`$deselect(project);`
-`$invert_selection(project);`
-`$set_side_mask(int[] side_mask);`
+```js
+$set_selection(project, int[]{} selection);
+```
+TODO
+```js
+$select_all(project);
+```
+TODO
+```js
+$deselect(project);
+```
+TODO
+```js
+$invert_selection(project);
+```
+TODO
+```js
+$set_side_mask(int[] side_mask);
+```
+TODO
