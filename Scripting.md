@@ -2,8 +2,8 @@ Scripts in _Stipple Effect_ are written in my own scripting language, _DeltaScri
 
 Users can write scripts for the following contexts:
 
-* [Automation]()
-* [Previews]()
+* [Automation](https://github.com/jbunke/stipple-effect/wiki/Automation-scripts)
+* [Previews](https://github.com/jbunke/stipple-effect/wiki/Preview-scripts)
 
  Each of these categories of scripts has a **contract** that scripts must comply with in order to be executable.
 
@@ -11,4 +11,4 @@ _Stipple Effect_ extends _DeltaScript_ with two new types and dozens of bindings
 
 ### More on scripting in _Stipple Effect_
 
-* [API]()
+* [API](https://github.com/jbunke/stipple-effect/wiki/Scripting-API)
