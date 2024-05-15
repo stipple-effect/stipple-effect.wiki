@@ -27,69 +27,69 @@ $get_layer() -> layer
 ```
 TODO
 ```js
-$get_layer(project) -> layer
+$get_layer(project p) -> layer
 ```
 TODO
 ```js
-$get_layer(project, int index) -> layer
+$get_layer(project p, int index) -> layer
 ```
 TODO
 ```js
-$get_layers(project) -> layer[]
+$get_layers(project p) -> layer[]
 ```
 TODO
 ```js
-$get_layer_index(project) -> int
+$get_layer_index(project p) -> int
 ```
 TODO
 ```js
-$is_linked(layer) -> bool
+$is_linked(layer l) -> bool
 ```
 TODO
 ```js
-$is_enabled(layer) -> bool
+$is_enabled(layer l) -> bool
 ```
 TODO
 ```js
-$is_opaque(layer) -> bool
+$is_opaque(layer l) -> bool
 ```
 TODO
 ```js
-$get_opacity(layer) -> float
+$get_opacity(layer l) -> float
 ```
 TODO
 ## Frame
 ```js
-$get_frame_content(layer, int index) -> image
+$get_frame_content(layer l, int i) -> image
 ```
 TODO
 ```js
-$get_frame_index(project) -> int
+$get_frame_index(project p) -> int
 ```
 TODO
 ```js
-$get_frame_count(project) -> int
+$get_frame_count(project p) -> int
 ```
 TODO
 ```js
-$is_anim(project) -> bool
+$is_anim(project p) -> bool
 ```
 TODO
 ## Tools
 ```js
-$wand(image, int x, int y, float tolerance, bool global, bool diag) -> int[]{}
+$wand(image img, int x, int y, float tolerance, bool global, bool diag) -> int[]{}
 ```
 TODO
 ```js
-$fill(image, color, int x, int y, float tolerance, bool global, bool diag) -> image
+$fill(image img, color c, int x, int y, float tolerance, bool global, bool diag) -> image
 ```
 TODO
 ```js
-$fill_selection(image, color, int[]{} selection) -> image
+$fill_selection(image img, color c, int[]{} selection) -> image
 ```
 TODO
 ```js
-$fill_selection(image, color) -> image
+$fill_selection(image img, color c) -> image
 ```
 TODO
 ## Color
@@ -118,28 +118,28 @@ $hsv(float h, float s, float v) -> color
 ```
 TODO
 ```js
-$hue(color) -> float
+$hue(color c) -> float
 ```
 TODO
 ```js
-$sat(color) -> float
+$sat(color c) -> float
 ```
 TODO
 ```js
-$value(color) -> float
+$value(color c) -> float
 ```
 TODO
 ## Selection
 ```js
-$is_selected(project, int x, int y) -> bool
+$is_selected(project p, int x, int y) -> bool
 ```
 TODO
 ```js
-$get_selection(project) -> int[]{}
+$get_selection(project p) -> int[]{}
 ```
 TODO
 ```js
-$has_selection(project) -> bool
+$has_selection(project p) -> bool
 ```
 TODO
 ```js
@@ -162,27 +162,27 @@ TODO
 # Setter functions i.e. native function call statements
 ## Project
 ```js
-$save(project);
+$save(project p);
 ```
 TODO
 ```js
-$resize(project, int w, int h);
+$resize(project p, int w, int h);
 ```
 TODO
 ```js
-$pad(project, int l, int r, int t, int b);
+$pad(project p, int l, int r, int t, int b);
 ```
 TODO
 ```js
-$stitch(project, int dim, bool horizontal);
+$stitch(project p, int dim, bool horizontal);
 ```
 TODO
 ```js
-$split_px(project, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);
+$split_px(project p, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);
 ```
 TODO
 ```js
-$split(project, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);
+$split(project p, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);
 ```
 TODO
 ```js
@@ -190,127 +190,127 @@ $new_project(int w, int h);
 ```
 TODO
 ```js
-$flatten(project);
+$flatten(project p);
 ```
 TODO
 
 ## Layer
 ```js
-$link_frames(layer);
+$link_frames(layer l);
 ```
 TODO
 ```js
-$unlink_frames(layer);
+$unlink_frames(layer l);
 ```
 TODO
 ```js
-$disable_layer(layer);
+$disable_layer(layer l);
 ```
 TODO
 ```js
-$enable_layer(layer);
+$enable_layer(layer l);
 ```
 TODO
 ```js
-$set_layer_index(project, int index);
+$set_layer_index(project p, int i);
 ```
 TODO
 ```js
-$add_layer(project);
+$add_layer(project p);
 ```
 TODO
 ```js
-$duplicate_layer(project);
+$duplicate_layer(project p);
 ```
 TODO
 ```js
-$remove_layer(project);
+$remove_layer(project p);
 ```
 TODO
 ```js
-$move_layer_down(project);
+$move_layer_down(project p);
 ```
 TODO
 ```js
-$move_layer_up(project);
+$move_layer_up(project p);
 ```
 TODO
 ```js
-$merge_with_below(project);
+$merge_with_below(project p);
 ```
 TODO
 ```js
-$set_opacity(layer, float opacity);
+$set_opacity(layer l, float opacity);
 ```
 TODO
 
 ## Frame
 ```js
-$set_frame_content(layer, int index, image content);
+$set_frame_content(layer l, int i, image content);
 ```
 TODO
 ```js
-$edit_frame(layer, int index, image drawn);
+$edit_frame(layer l, int i, image drawn);
 ```
 TODO
 ```js
-$wipe_frame(layer, int index);
+$wipe_frame(layer l, int i);
 ```
 TODO
 ```js
-$set_frame_index(project, int index);
+$set_frame_index(project p, int i);
 ```
 TODO
 ```js
-$add_frame(project);
+$add_frame(project p);
 ```
 TODO
 ```js
-$duplicate_frame(project);
+$duplicate_frame(project p);
 ```
 TODO
 ```js
-$remove_frame(project);
+$remove_frame(project p);
 ```
 TODO
 ```js
-$move_frame_back(project);
+$move_frame_back(project p);
 ```
 TODO
 ```js
-$move_frame_forward(project);
+$move_frame_forward(project p);
 ```
 TODO
 
 ## Color
 ```js
-$set_primary(color);
+$set_primary(color c);
 ```
 TODO
 ```js
-$set_secondary(color);
+$set_secondary(color c);
 ```
 TODO
 ```js
-$new_pal(color{}, string name);
+$new_pal(color{} cs, string name);
 ```
 TODO
 
 ## Selection
 ```js
-$set_selection(project, int[]{} selection);
+$set_selection(project p, int[]{} selection);
 ```
 TODO
 ```js
-$select_all(project);
+$select_all(project p);
 ```
 TODO
 ```js
-$deselect(project);
+$deselect(project p);
 ```
 TODO
 ```js
-$invert_selection(project);
+$invert_selection(project p);
 ```
 TODO
 ```js
