@@ -9,12 +9,67 @@ This represents a layer of a Stipple Effect project. Internally, the `layer` typ
 
 # Getter functions
 ## Project
+### `$get_project() -> project`
+TODO
+
+### `$get_projects() -> project[]`
+TODO
+
+### `$new_project(int w, int h) -> project`
 TODO
 
 ## Layer
+### `$get_layer() -> layer`
+TODO
+
+### `$get_layer(project) -> layer`
+TODO
+
+### `$get_layer(project, int index) -> layer`
+TODO
+
+### `$get_layers(project) -> layer[]`
+TODO
+
+### `$get_layer_index(project) -> int`
+TODO
+
+### `$is_linked(layer) -> bool`
+TODO
+
+### `$is_enabled(layer) -> bool`
+TODO
+
+### `$is_opaque(layer) -> bool`
+TODO
+
+### `$get_opacity(layer) -> float`
 TODO
 
 ## Frame
+### `$get_frame_content(layer, int index) -> image`
+TODO
+
+### `$get_frame_index(project) -> int`
+TODO
+
+### `$get_frame_count(project) -> int`
+TODO
+
+### `$is_anim(project) -> bool`
+TODO
+
+## Tools
+### `$wand(image, int x, int y, float tolerance, bool global, bool diag) -> int[]{}`
+TODO
+
+### `$fill(image, color, int x, int y, float tolerance, bool global, bool diag) -> image`
+TODO
+
+### `$fill_selection(image, color, int[]{} selection) -> image`
+TODO
+
+### `$fill_selection(image, color) -> image`
 TODO
 
 ## Color
