@@ -9,163 +9,200 @@ This represents a layer of a Stipple Effect project. Internally, the `layer` typ
 
 # Getter functions i.e. native function call expressions
 ## Project
-### `$get_project() -> project`
+```js
+$get_project() -> project
+```
 TODO
-
-### `$get_projects() -> project[]`
+```js
+$get_projects() -> project[]
+```
 TODO
-
-### `$new_project(int w, int h) -> project`
+```js
+$new_project(int w, int h) -> project
+```
 TODO
-
 ## Layer
-### `$get_layer() -> layer`
+```js
+$get_layer() -> layer
+```
 TODO
-
-### `$get_layer(project) -> layer`
+```js
+$get_layer(project) -> layer
+```
 TODO
-
-### `$get_layer(project, int index) -> layer`
+```js
+$get_layer(project, int index) -> layer
+```
 TODO
-
-### `$get_layers(project) -> layer[]`
+```js
+$get_layers(project) -> layer[]
+```
 TODO
-
-### `$get_layer_index(project) -> int`
+```js
+$get_layer_index(project) -> int
+```
 TODO
-
-### `$is_linked(layer) -> bool`
+```js
+$is_linked(layer) -> bool
+```
 TODO
-
-### `$is_enabled(layer) -> bool`
+```js
+$is_enabled(layer) -> bool
+```
 TODO
-
-### `$is_opaque(layer) -> bool`
+```js
+$is_opaque(layer) -> bool
+```
 TODO
-
-### `$get_opacity(layer) -> float`
+```js
+$get_opacity(layer) -> float
+```
 TODO
-
 ## Frame
-### `$get_frame_content(layer, int index) -> image`
+```js
+$get_frame_content(layer, int index) -> image
+```
 TODO
-
-### `$get_frame_index(project) -> int`
+```js
+$get_frame_index(project) -> int
+```
 TODO
-
-### `$get_frame_count(project) -> int`
+```js
+$get_frame_count(project) -> int
+```
 TODO
-
-### `$is_anim(project) -> bool`
+```js
+$is_anim(project) -> bool
+```
 TODO
-
 ## Tools
-### `$wand(image, int x, int y, float tolerance, bool global, bool diag) -> int[]{}`
+```js
+$wand(image, int x, int y, float tolerance, bool global, bool diag) -> int[]{}
+```
 TODO
-
-### `$fill(image, color, int x, int y, float tolerance, bool global, bool diag) -> image`
+```js
+$fill(image, color, int x, int y, float tolerance, bool global, bool diag) -> image
+```
 TODO
-
-### `$fill_selection(image, color, int[]{} selection) -> image`
+```js
+$fill_selection(image, color, int[]{} selection) -> image
+```
 TODO
-
-### `$fill_selection(image, color) -> image`
+```js
+$fill_selection(image, color) -> image
+```
 TODO
-
 ## Color
-### `$get_primary() -> color`
+```js
+$get_primary() -> color
+```
 TODO
-
-### `$get_secondary() -> color`
+```js
+$get_secondary() -> color
+```
 TODO
-
-### `$get_pal() -> color{}`
+```js
+$get_pal() -> color{}
+```
 TODO
-
-### `$has_pal() -> bool`
+```js
+$has_pal() -> bool
+```
 TODO
-
-### `$hsv(float h, float s, float v, int a) -> color`
+```js
+$hsv(float h, float s, float v, int a) -> color
+```
 TODO
-
-### `$hsv(float h, float s, float v) -> color`
+```js
+$hsv(float h, float s, float v) -> color
+```
 TODO
-
-### `$hue(color) -> float`
+```js
+$hue(color) -> float
+```
 TODO
-
-### `$sat(color) -> float`
+```js
+$sat(color) -> float
+```
 TODO
-
-### `$value(color) -> float`
+```js
+$value(color) -> float
+```
 TODO
-
 ## Selection
-### `$is_selected(project, int x, int y) -> bool`
+```js
+$is_selected(project, int x, int y) -> bool
+```
 TODO
-
-### `$get_selection(project) -> int[]{}`
+```js
+$get_selection(project) -> int[]{}
+```
 TODO
-
-### `$has_selection(project) -> bool`
+```js
+$has_selection(project) -> bool
+```
 TODO
-
-### `$outline(int[]{} selection, int[] side_mask) -> int[]{}`
+```js
+$outline(int[]{} selection, int[] side_mask) -> int[]{}
+```
 TODO
-
-### `$single_outline(int[]{} selection, int border_px) -> int[]{}`
+```js
+$single_outline(int[]{} selection, int border_px) -> int[]{}
+```
 TODO
-
-### `$double_outline(int[]{} selection, int border_px) -> int[]{}`
+```js
+$double_outline(int[]{} selection, int border_px) -> int[]{}
+```
 TODO
-
-### `$get_side_mask() -> int[]`
+```js
+$get_side_mask() -> int[]
+```
 TODO
 
 # Setter functions i.e. native function call statements
 ## Project
-### `$save(project);`
-### `$resize(project, int w, int h);`
-### `$pad(project, int l, int r, int t, int b);`
-### `$stitch(project, int dim, bool horizontal);`
-### `$split_px(project, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);`
-### `$split(project, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);`
-### `$new_project(int w, int h);`
-### `$flatten(project);`
+`$save(project);`
+`$resize(project, int w, int h);`
+`$pad(project, int l, int r, int t, int b);`
+`$stitch(project, int dim, bool horizontal);`
+`$split_px(project, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);`
+`$split(project, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);`
+`$new_project(int w, int h);`
+`$flatten(project);`
 
 ## Layer
-### `$link_frames(layer);`
-### `$unlink_frames(layer);`
-### `$disable_layer(layer);`
-### `$enable_layer(layer);`
-### `$set_layer_index(project, int index);`
-### `$add_layer(project);`
-### `$duplicate_layer(project);`
-### `$remove_layer(project);`
-### `$move_layer_down(project);`
-### `$move_layer_up(project);`
-### `$merge_with_below(project);`
-### `$set_opacity(layer, float opacity);`
+`$link_frames(layer);`
+`$unlink_frames(layer);`
+`$disable_layer(layer);`
+`$enable_layer(layer);`
+`$set_layer_index(project, int index);`
+`$add_layer(project);`
+`$duplicate_layer(project);`
+`$remove_layer(project);`
+`$move_layer_down(project);`
+`$move_layer_up(project);`
+`$merge_with_below(project);`
+`$set_opacity(layer, float opacity);`
 
 ## Frame
-### `$set_frame_content(layer, int index, image content);`
-### `$edit_frame(layer, int index, image drawn);`
-### `$wipe_frame(layer, int index);`
-### `$set_frame_index(project, int index);`
-### `$add_frame(project);`
-### `$duplicate_frame(project);`
-### `$remove_frame(project);`
-### `$move_frame_back(project);`
-### `$move_frame_forward(project);`
+`$set_frame_content(layer, int index, image content);`
+`$edit_frame(layer, int index, image drawn);`
+`$wipe_frame(layer, int index);`
+`$set_frame_index(project, int index);`
+`$add_frame(project);`
+`$duplicate_frame(project);`
+`$remove_frame(project);`
+`$move_frame_back(project);`
+`$move_frame_forward(project);`
 
 ## Color
-### `$set_primary(color);`
-### `$set_secondary(color);`
-### `$new_pal(color{}, string name);`
+`$set_primary(color);`
+`$set_secondary(color);`
+`$new_pal(color{}, string name);`
 
 ## Selection
-### `$set_selection(project, int[]{} selection);`
-### `$select_all(project);`
-### `$deselect(project);`
-### `$invert_selection(project);`
-### `$set_side_mask(int[] side_mask);`
+`$set_selection(project, int[]{} selection);`
+`$select_all(project);`
+`$deselect(project);`
+`$invert_selection(project);`
+`$set_side_mask(int[] side_mask);`
