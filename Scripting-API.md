@@ -124,16 +124,48 @@ TODO
 
 # Setter functions i.e. native function call statements
 ## Project
-TODO
+### `$save(project);`
+### `$resize(project, int w, int h);`
+### `$pad(project, int l, int r, int t, int b);`
+### `$stitch(project, int dim, bool horizontal);`
+### `$split_px(project, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);`
+### `$split(project, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);`
+### `$new_project(int w, int h);`
+### `$flatten(project);`
 
 ## Layer
-TODO
+### `$link_frames(layer);`
+### `$unlink_frames(layer);`
+### `$disable_layer(layer);`
+### `$enable_layer(layer);`
+### `$set_layer_index(project, int index);`
+### `$add_layer(project);`
+### `$duplicate_layer(project);`
+### `$remove_layer(project);`
+### `$move_layer_down(project);`
+### `$move_layer_up(project);`
+### `$merge_with_below(project);`
+### `$set_opacity(layer, float opacity);`
 
 ## Frame
-TODO
+### `$set_frame_content(layer, int index, image content);`
+### `$edit_frame(layer, int index, image drawn);`
+### `$wipe_frame(layer, int index);`
+### `$set_frame_index(project, int index);`
+### `$add_frame(project);`
+### `$duplicate_frame(project);`
+### `$remove_frame(project);`
+### `$move_frame_back(project);`
+### `$move_frame_forward(project);`
 
 ## Color
-TODO
+### `$set_primary(color);`
+### `$set_secondary(color);`
+### `$new_pal(color{}, string name);`
 
 ## Selection
-TODO
+### `$set_selection(project, int[]{} selection);`
+### `$select_all(project);`
+### `$deselect(project);`
+### `$invert_selection(project);`
+### `$set_side_mask(int[] side_mask);`
