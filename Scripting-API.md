@@ -1,4 +1,4 @@
-This is the scripting API for _Stipple Effect_. It covers all the extensions made to the [_DeltaScript_ base language]() for _Stipple Effect_, including types and additional native functions.
+This is the scripting API for _Stipple Effect_. It covers all the extensions made to the [_DeltaScript_ base language](https://github.com/jbunke/delta-time/wiki/DeltaScript) for _Stipple Effect_, including types and additional native functions.
 
 ### Content
 * [Types](https://github.com/jbunke/stipple-effect/wiki/API-%E2%80%93-Types)
