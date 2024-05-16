@@ -22,7 +22,7 @@ Returns an array of all of the projects that are currently loaded into Stipple E
 ```js
 $new_project(int w, int h) -> project
 ```
-Creates a new project with a canvas size specified by `w` x `h` pixels, and returns its reference.
+Creates a new project with a canvas size specified by `w` x `h` pixels, sets it to be the active project in Stipple Effect, and returns its reference.
 
 **Constraints:** `w > 0 && h > 0 && w <= 800 && h <= 800`
 ## Layer
@@ -151,72 +151,85 @@ Returns `true` if the project `p` currently has a selection, `false` otherwise.
 ```js
 $outline(int[]{} selection, int[] side_mask) -> int[]{}
 ```
-TODO
+Returns the outline of the initial selection `selection` when outlined with the side mask `side_mask`. The outlining algorithm can be found [here](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/selection/Outliner.java).
 ```js
 $single_outline(int[]{} selection, int border_px) -> int[]{}
 ```
-TODO
+Returns the outline of the initial selection `selection` when outlined with the single outline side mask with a border thickness of `border_px` pixels. A single outline outlines along the cardinal directional borders of the selection only.
 ```js
 $double_outline(int[]{} selection, int border_px) -> int[]{}
 ```
-TODO
+Returns the outline of the initial selection `selection` when outlined with the double outline side mask with a border thickness of `border_px` pixels. A double outline outlines along the cardinal directional borders of the selection as well as the diagonal borders.
 ```js
 $get_side_mask() -> int[]
 ```
-TODO
+Returns the current system outline side mask. This is an eight-element integer array. In order, the indices correspond to the following directions: `TOP`, `LEFT`, `RIGHT`, `BOTTOM`, `TL`, `TR`, `BL`, `BR`.
 
 # Setter functions i.e. native function call statements
 ## Project
 ```js
 $save(project p);
 ```
-TODO
+Saves the project `p` if `p` has a valid save association. That is, `p` has been assigned a folder, a file name, a valid project type for its contents (whether STIP, single PNG, GIF, etc.) and any associated metadata.
 ```js
 $resize(project p, int w, int h);
 ```
-TODO
+Resizes the project `p` with a new canvas of dimensions `w` x `h` pixels.
+
+**Constraints:** `w > 0 && h > 0 && w <= 800 && h <= 800`
 ```js
 $pad(project p, int l, int r, int t, int b);
 ```
-TODO
+Pads the project `p` by `l` pixels to the left, `r` pixels to the right, `t` pixels upwards, and `b` pixels downwards. Arguments for `l`, `r`, `t` and `b` can be negative if one wants to trim the project rather than pad it in any direction.
+
+**Constraints:**
+
+* Let `p.w` represent the current canvas width of project `p` in pixels
+* Let `p.h` represent the current canvas height of project `h` in pixels
+* Let `p.w' = l + p.w + r`
+* Let `p.h' = t + p.h + b`
+
+`p.w' > 0 && p.h' > 0 && p.w' <= 800 && p.h' <= 800`
 ```js
 $stitch(project p, int dim, bool horizontal);
 ```
-TODO
+Stitches the frames of the project `p` together, allotting `dim` frames to every row if `horizontal` is true, or to every column if `horizontal` is false.
 ```js
 $split_px(project p, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);
 ```
-TODO
+Splits the project `p` into frames of `frm_w` x `frm_h` pixels. If `horizontal` is true, frames are sequenced left to right, top to bottom. If `horizontal` is false, frames are sequenced top to bottom, left to right. If `trunc_x` is true, any remaining content on the X-axis will be truncated and discarded. If `trunc_x` is false and `p.w % frm_w != 0`, an additional frame is allotted for every row that is partially populated by the remaining content. `trunc_y` follows by analogy.
 ```js
 $split(project p, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);
 ```
-TODO
+Splits the project `p` into `cols` x `rows` frames where `cols` is the number of columns and `rows` is the number of rows into which `p` is subdivided. If `horizontal` is true, frames are sequenced left to right, top to bottom. If `horizontal` is false, frames are sequenced top to bottom, left to right. If `trunc_x` is true, any remaining content on the X-axis will be truncated and discarded. If `trunc_x` is false and `p.w % cols != 0`, an additional frame is allotted for every row that is partially populated by the remaining content. In this case, the project would end up being divided into (`cols` + 1) columns rather than `cols` columns. `trunc_y` follows by analogy.
 ```js
 $new_project(int w, int h);
 ```
-TODO
+Creates a new project with a canvas size specified by `w` x `h` pixels, and sets it to be the active project in Stipple Effect.
+
+**Constraints:** `w > 0 && h > 0 && w <= 800 && h <= 800`
 ```js
 $flatten(project p);
 ```
-TODO
+Flattens project `p`, compressing all of its contents down to a single layer.
 
 ## Layer
 ```js
 $link_frames(layer l);
 ```
-TODO
+Links the frames of the layer `l` together. This means that all of the frames in `l` will display the same image, and that changes made on any frame of layer `l` will extend to all other frames as well. The linked content will be set from the current frame index.
 ```js
 $unlink_frames(layer l);
 ```
-TODO
+Unlinks the frames of the layer `l`. If `l` was previously linked, all its frames will still initially appear to be the same, but can now be modified independently.
 ```js
 $disable_layer(layer l);
 ```
-TODO
+Disables the layer `l`, i.e. makes it invisible.
 ```js
 $enable_layer(layer l);
 ```
-TODO
+Enables the layer `l`, i.e. makes it visible.
 ```js
 $set_layer_index(project p, int i);
 ```
