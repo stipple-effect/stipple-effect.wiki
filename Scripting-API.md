@@ -139,7 +139,7 @@ Returns the [value](https://en.wikipedia.org/wiki/HSL_and_HSV) of a color `c` as
 ```js
 $is_selected(project p, int x, int y) -> bool
 ```
-Returns `true` if the pixel at `x`, `y` is part of the current selection in the project `p`.
+Returns `true` if the pixel at `x`, `y` is part of the current selection in the project `p`, `false` otherwise.
 ```js
 $get_selection(project p) -> int[]{}
 ```
@@ -233,19 +233,23 @@ Enables the layer `l`, i.e. makes it visible.
 ```js
 $set_layer_index(project p, int i);
 ```
-TODO
+Sets the editing layer index of project `p` to `i`. Layers are ordered from the bottom up, so an index of 0 will correspond to the lowest layer.
+
+**Constraints:**
+
+`i >= 0 && i < #|$get_layers(p)`
 ```js
 $add_layer(project p);
 ```
-TODO
+Adds a new layer to the project `p` directly above the current editing layer. The new layer becomes the new editing layer.
 ```js
 $duplicate_layer(project p);
 ```
-TODO
+Duplicates the current editing layer of project `p` and places the duplicate directly on top of the initial layer. The duplicate layer becomes the new editing layer.
 ```js
 $remove_layer(project p);
 ```
-TODO
+Removes the current editing layer of the project `p` if `p` has at least one other layer. If the layer to be removed is the bottommost layer, the editing layer becomes the new bottommost layer after the removal. Otherwise, the new editing layer becomes the layer below the layer that was removed.
 ```js
 $move_layer_down(project p);
 ```
@@ -305,34 +309,42 @@ TODO
 ```js
 $set_primary(color c);
 ```
-TODO
+Sets the Stipple Effect primary color to `c`.
 ```js
 $set_secondary(color c);
 ```
-TODO
+Sets the Stipple Effect secondary color to `c`.
 ```js
 $new_pal(color{} cs, string name);
 ```
-TODO
+Creates a new palette in Stipple Effect from the set of colors `cs` with the name `name`.
 
 ## Selection
 ```js
 $set_selection(project p, int[]{} selection);
 ```
-TODO
+Sets the current pixel selection of the project `p` to `selection`.
+
+**Constraints:**
+
+`for (int[] coord in selection) #|coord == 2`
 ```js
 $select_all(project p);
 ```
-TODO
+Sets the current pixel selection of the project `p` to be all the pixels of its canvas.
 ```js
 $deselect(project p);
 ```
-TODO
+Empties the current pixel selection of the project `p`.
 ```js
 $invert_selection(project p);
 ```
-TODO
+Inverts the current pixel selection of the project `p`. That is, for every pixel on the project canvas, it will be included in the updated selection if and only if it is not part of the current selection.
 ```js
 $set_side_mask(int[] side_mask);
 ```
-TODO
+Sets the Stipple Effect outline side mask to `side_mask`. In order, the indices in `side_mask` correspond to the following directions: `TOP`, `LEFT`, `RIGHT`, `BOTTOM`, `TL`, `TR`, `BL`, `BR`.
+
+**Constraints:**
+
+`#|side_mask == 8`
