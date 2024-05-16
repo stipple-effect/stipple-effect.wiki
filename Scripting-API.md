@@ -275,9 +275,7 @@ $set_layer_index(project p, int i);
 ```
 Sets the editing layer index of project `p` to `i`. Layers are ordered from the bottom up, so an index of 0 will correspond to the lowest layer.
 
-**Constraints:**
-
-`0 <= i < #|$get_layers(p)`
+**Constraints:** `0 <= i < #|$get_layers(p)`
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/new_layer.png) `$add_layer()`
 ```js
@@ -320,56 +318,58 @@ $set_opacity(layer l, float opacity);
 ```
 Sets the opacity of the layer `l` to `opacity`. Opacity ranges from 0.0 (transparent) to 1.0 (opaque).
 
-**Constraints:**
-
-`0.0 <= opacity <= 1.0`
+**Constraints:** `0.0 <= opacity <= 1.0`
 
 ## Frame
 ### `$set_frame_content()`
 ```js
 $set_frame_content(layer l, int i, image content);
 ```
-TODO
+Sets the content to the frame at index `i` of the layer `l` to the image `content`. The dimensions of `content` must be the same as the canvas size of the project associated with `l`.
+
 ### `$edit_frame()`
 ```js
 $edit_frame(layer l, int i, image drawn);
 ```
-TODO
+Like `$set_frame_content()`, but instead of overwriting the previous contents of the frame, `$edit_frame()` draws the image `drawn` on top of the frame's existing contents.
 ### `$wipe_frame()`
 ```js
 $wipe_frame(layer l, int i);
 ```
-TODO
+Erases the contents of the frame at index `i` of the layer `l`. Resultingly, frame `i` of `l` will consist of a fully transparent image.
 ### `$set_frame_index()`
 ```js
 $set_frame_index(project p, int i);
 ```
-TODO
+Sets the active frame index of the project `p` to `i`.
+
+**Constraints:** `0 <= i < $get_frame_count(p)`
+
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/new_frame.png) `$add_frame()`
 ```js
 $add_frame(project p);
 ```
-TODO
+Adds a new frame to the project `p` directly after the current active frame. The new frame becomes the new active frame.
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/duplicate_frame.png) `$duplicate_frame()`
 ```js
 $duplicate_frame(project p);
 ```
-TODO
+Duplicates the current active frame of project `p` and places the duplicate directly after the initial frame. The duplicate frame becomes the new active frame.
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/remove_frame.png) `$remove_frame()`
 ```js
 $remove_frame(project p);
 ```
-TODO
+Removes the current active frame of the project `p` if `p` has at least one other frame. If the frame to be removed is the first frame, the active frame becomes the new first frame after the removal. Otherwise, the new active frame becomes the frame before the frame that was removed.
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/move_frame_back.png) `$move_frame_back()`
 ```js
 $move_frame_back(project p);
 ```
-TODO
+Swaps the current active frame of the project `p` with the frame before it if it is not the first frame in `p`.
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/move_frame_forward.png) `$move_frame_forward()`
 ```js
 $move_frame_forward(project p);
 ```
-TODO
+Swaps the current active frame of the project `p` with the layer after it if it is not the last frame in `p`.
 
 ## Color
 ### `$set_primary()`
