@@ -30,18 +30,18 @@ Creates a new project with a canvas size specified by `w` x `h` pixels, sets it 
 **Constraints:** `0 < w <= 800 && 0 < h <= 800`
 ## Layer
 ### `$get_layer()`
-```js
-$get_layer() -> layer
-```
-Returns the current editing layer of the active project in Stipple Effect.
-```js
-$get_layer(project p) -> layer
-```
-Returns the current editing layer of the project `p`.
-```js
-$get_layer(project p, int i) -> layer
-```
-Returns the layer at layer index `i` in project `p`.
+1.  ```js
+    $get_layer() -> layer
+    ```
+    Returns the current editing layer of the active project in Stipple Effect.
+2.  ```js
+    $get_layer(project p) -> layer
+    ```
+    Returns the current editing layer of the project `p`.
+3.  ```js
+    $get_layer(project p, int i) -> layer
+    ```
+    Returns the layer at layer index `i` in project `p`.
 ### `$get_layers()`
 ```js
 $get_layers(project p) -> layer[]
@@ -114,69 +114,84 @@ Returns the resultant image of a fill operation applied to the image `img`. `$fi
     ```
     Returns the resultant image of a fill operation applied to the image `img` where all the pixels in the current selection in the active Stipple Effect project are set to `c` in `img`.
 ## Color
+### `$get_primary()`
 ```js
 $get_primary() -> color
 ```
 Returns the current Stipple Effect system primary color.
+### `$get_secondary()`
 ```js
 $get_secondary() -> color
 ```
 Returns the current Stipple Effect system secondary color.
+### `$get_pal()`
 ```js
 $get_pal() -> color{}
 ```
 Returns the currently selected Stipple Effect system palette as a set of its colors if one exists.
+### `$has_pal()`
 ```js
 $has_pal() -> bool
 ```
 Returns `true` if there is at least one palette in Stipple Effect at the time of the call, `false` otherwise.
-```js
-$hsv(float h, float s, float v, int a) -> color
-```
-Returns a color built from its hue, saturation, value and alpha components. Unlike `rgb()`, which takes as arguments integer values ranging from 0 to 255, each of the HSV component arguments (`h`, `s` and `v`) is a float ranging from 0.0 to 1.0. `a`, however, is still an integer from 0 to 255.
-```js
-$hsv(float h, float s, float v) -> color
-```
-Returns a color built from its hue, saturation and value components.
+### `$hsv()`
+1.  ```js
+    $hsv(float h, float s, float v, int a) -> color
+    ```
+    Returns a color built from its hue, saturation, value and alpha components. Unlike `rgb()`, which takes as arguments integer values ranging from 0 to 255, each of the HSV component arguments (`h`, `s` and `v`) is a float ranging from 0.0 to 1.0. `a`, however, is still an integer from 0 to 255.
+2.  ```js
+    $hsv(float h, float s, float v) -> color
+    ```
+    Returns a color built from its hue, saturation and value components.
 
-`$hsv(h, s, v) <=> $hsv(h, s, v, 255)`
+    `$hsv(h, s, v) <=> $hsv(h, s, v, 255)`
+### `$hue()`
 ```js
 $hue(color c) -> float
 ```
 Returns the hue of a color `c` as a float ranging from 0.0 to 1.0. Since hue is a circular/angular property, a hue of 0.0 and a hue of 1.0 are identical. A hue of 0.0 is conventionally assigned to red ([`#ff0000`](https://en.wikipedia.org/wiki/Red), for example), while green is assigned to 1/3 (120°) and blue is assigned to 2/3 (240°). You can read more about hue [here](https://en.wikipedia.org/wiki/Hue#Defining_hue_in_terms_of_RGB).
+### `$sat()`
 ```js
 $sat(color c) -> float
 ```
 Returns the [saturation](https://en.wikipedia.org/wiki/Colorfulness#Saturation) of a color `c` as a float ranging from 0.0 to 1.0.
+### `$value()`
 ```js
 $value(color c) -> float
 ```
 Returns the [value](https://en.wikipedia.org/wiki/HSL_and_HSV) of a color `c` as a float ranging from 0.0 to 1.0.
 ## Selection
+### `$is_selected()`
 ```js
 $is_selected(project p, int x, int y) -> bool
 ```
 Returns `true` if the pixel at `x`, `y` is part of the current selection in the project `p`, `false` otherwise.
+### `$get_selection()`
 ```js
 $get_selection(project p) -> int[]{}
 ```
 Returns the current selection of the project `p` as a set of two-element integer arrays. For every `int[] coord` in the return set `int[]{}`, `coord[0]` is the pixel X coordinate and `coord[1]` is the pixel Y coordinate.
+### `$has_selection()`
 ```js
 $has_selection(project p) -> bool
 ```
 Returns `true` if the project `p` currently has a selection, `false` otherwise.
+### `$outline()`
 ```js
 $outline(int[]{} selection, int[] side_mask) -> int[]{}
 ```
 Returns the outline of the initial selection `selection` when outlined with the side mask `side_mask`. The outlining algorithm can be found [here](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/selection/Outliner.java).
+### `$single_outline()`
 ```js
 $single_outline(int[]{} selection, int border_px) -> int[]{}
 ```
 Returns the outline of the initial selection `selection` when outlined with the single outline side mask with a border thickness of `border_px` pixels. A single outline outlines along the cardinal directional borders of the selection only.
+### `$double_outline()`
 ```js
 $double_outline(int[]{} selection, int border_px) -> int[]{}
 ```
 Returns the outline of the initial selection `selection` when outlined with the double outline side mask with a border thickness of `border_px` pixels. A double outline outlines along the cardinal directional borders of the selection as well as the diagonal borders.
+### `$get_side_mask()`
 ```js
 $get_side_mask() -> int[]
 ```
@@ -184,16 +199,19 @@ Returns the current system outline side mask. This is an eight-element integer a
 
 # Setter functions i.e. native function call statements
 ## Project
+### `$save()`
 ```js
 $save(project p);
 ```
 Saves the project `p` if `p` has a valid save association. That is, `p` has been assigned a folder, a file name, a valid project type for its contents (whether STIP, single PNG, GIF, etc.) and any associated metadata.
+### `$resize()`
 ```js
 $resize(project p, int w, int h);
 ```
 Resizes the project `p` with a new canvas of dimensions `w` x `h` pixels.
 
 **Constraints:** `0 < w <= 800 && 0 < h <= 800`
+### `$pad()`
 ```js
 $pad(project p, int l, int r, int t, int b);
 ```
@@ -207,18 +225,22 @@ Pads the project `p` by `l` pixels to the left, `r` pixels to the right, `t` pix
 * Let `p.h' = t + p.h + b`
 
 `0 < p.w' <= 800 && 0 < p.h' <= 800`
+### `$stitch()`
 ```js
 $stitch(project p, int dim, bool horizontal);
 ```
 Stitches the frames of the project `p` together, allotting `dim` frames to every row if `horizontal` is true, or to every column if `horizontal` is false.
+### `$split_px()`
 ```js
 $split_px(project p, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);
 ```
 Splits the project `p` into frames of `frm_w` x `frm_h` pixels. If `horizontal` is true, frames are sequenced left to right, top to bottom. If `horizontal` is false, frames are sequenced top to bottom, left to right. If `trunc_x` is true, any remaining content on the X-axis will be truncated and discarded. If `trunc_x` is false and `p.w % frm_w != 0`, an additional frame is allotted for every row that is partially populated by the remaining content. `trunc_y` follows by analogy.
+### `$split()`
 ```js
 $split(project p, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);
 ```
 Splits the project `p` into `cols` x `rows` frames where `cols` is the number of columns and `rows` is the number of rows into which `p` is subdivided. If `horizontal` is true, frames are sequenced left to right, top to bottom. If `horizontal` is false, frames are sequenced top to bottom, left to right. If `trunc_x` is true, any remaining content on the X-axis will be truncated and discarded. If `trunc_x` is false and `p.w % cols != 0`, an additional frame is allotted for every row that is partially populated by the remaining content. In this case, the project would end up being divided into (`cols` + 1) columns rather than `cols` columns. `trunc_y` follows by analogy.
+### `$new_project()`
 ```js
 $new_project(int w, int h);
 ```
@@ -227,22 +249,27 @@ Creates a new project with a canvas size specified by `w` x `h` pixels, and sets
 **Constraints:** `0 < w <= 800 && 0 < h <= 800`
 
 ## Layer
+### `$link_frames()`
 ```js
 $link_frames(layer l);
 ```
 Links the frames of the layer `l` together. This means that all of the frames in `l` will display the same image, and that changes made on any frame of layer `l` will extend to all other frames as well. The linked content will be set from the current frame index.
+### `$unlink_frames()`
 ```js
 $unlink_frames(layer l);
 ```
 Unlinks the frames of the layer `l`. If `l` was previously linked, all its frames will still initially appear to be the same, but can now be modified independently.
+### `$disable_layer()`
 ```js
 $disable_layer(layer l);
 ```
 Disables the layer `l`, i.e. makes it invisible.
+### `$enable_layer()`
 ```js
 $enable_layer(layer l);
 ```
 Enables the layer `l`, i.e. makes it visible.
+### `$set_layer_index()`
 ```js
 $set_layer_index(project p, int i);
 ```
@@ -251,34 +278,43 @@ Sets the editing layer index of project `p` to `i`. Layers are ordered from the 
 **Constraints:**
 
 `0 <= i < #|$get_layers(p)`
+
+### `$add_layer()`
 ```js
 $add_layer(project p);
 ```
 Adds a new layer to the project `p` directly above the current editing layer. The new layer becomes the new editing layer.
+### `$duplicate_layer()`
 ```js
 $duplicate_layer(project p);
 ```
 Duplicates the current editing layer of project `p` and places the duplicate directly on top of the initial layer. The duplicate layer becomes the new editing layer.
+### `$remove_layer()`
 ```js
 $remove_layer(project p);
 ```
 Removes the current editing layer of the project `p` if `p` has at least one other layer. If the layer to be removed is the bottommost layer, the editing layer becomes the new bottommost layer after the removal. Otherwise, the new editing layer becomes the layer below the layer that was removed.
+### `$move_layer_down()`
 ```js
 $move_layer_down(project p);
 ```
 Swaps the current editing layer of the project `p` with the layer below it if it is not the lowest layer in `p`.
+### `$move_layer_up()`
 ```js
 $move_layer_up(project p);
 ```
 Swaps the current editing layer of the project `p` with the layer above it if it is not the top layer in `p`.
+### `$merge_with_below()`
 ```js
 $merge_with_below(project p);
 ```
 Merges the current editing layer of the project `p` with the layer below it if the editing layer is not the lowest layer in `p`.
+### `$flatten()`
 ```js
 $flatten(project p);
 ```
 Flattens project `p`, compressing all of its contents down to a single layer.
+### `$set_opacity()`
 ```js
 $set_opacity(layer l, float opacity);
 ```
@@ -289,58 +325,71 @@ Sets the opacity of the layer `l` to `opacity`. Opacity ranges from 0.0 (transpa
 `0.0 <= opacity <= 1.0`
 
 ## Frame
+### `$set_frame_content()`
 ```js
 $set_frame_content(layer l, int i, image content);
 ```
 TODO
+### `$edit_frame()`
 ```js
 $edit_frame(layer l, int i, image drawn);
 ```
 TODO
+### `$wipe_frame()`
 ```js
 $wipe_frame(layer l, int i);
 ```
 TODO
+### `$set_frame_index()`
 ```js
 $set_frame_index(project p, int i);
 ```
 TODO
+### `$add_frame()`
 ```js
 $add_frame(project p);
 ```
 TODO
+### `$duplicate_frame()`
 ```js
 $duplicate_frame(project p);
 ```
 TODO
+### `$remove_frame()`
 ```js
 $remove_frame(project p);
 ```
 TODO
+### `$move_frame_back()`
 ```js
 $move_frame_back(project p);
 ```
 TODO
+### `$move_frame_forward()`
 ```js
 $move_frame_forward(project p);
 ```
 TODO
 
 ## Color
+### `$set_primary()`
 ```js
 $set_primary(color c);
 ```
 Sets the Stipple Effect primary color to `c`.
+### `$set_secondary()`
 ```js
 $set_secondary(color c);
 ```
 Sets the Stipple Effect secondary color to `c`.
+### `$new_pal()`
 ```js
 $new_pal(color{} cs, string name);
 ```
 Creates a new palette in Stipple Effect from the set of colors `cs` with the name `name`.
 
 ## Selection
+### `$set_selection()`
 ```js
 $set_selection(project p, int[]{} selection);
 ```
@@ -349,18 +398,23 @@ Sets the current pixel selection of the project `p` to `selection`.
 **Constraints:**
 
 `for (int[] coord in selection) #|coord == 2`
+
+### `$select_all()`
 ```js
 $select_all(project p);
 ```
 Sets the current pixel selection of the project `p` to be all the pixels of its canvas.
+### `$deselect()`
 ```js
 $deselect(project p);
 ```
 Empties the current pixel selection of the project `p`.
+### `$invert_selection()`
 ```js
 $invert_selection(project p);
 ```
 Inverts the current pixel selection of the project `p`. That is, for every pixel on the project canvas, it will be included in the updated selection if and only if it is not part of the current selection.
+### `$set_side_mask()`
 ```js
 $set_side_mask(int[] side_mask);
 ```
