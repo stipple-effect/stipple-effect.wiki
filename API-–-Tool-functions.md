@@ -7,7 +7,3 @@ If you cannot find the function you are searching for, it may be categorized as 
 References take the form `$func_name(args) -> return_type`.
 
 TODO
-
-## Statements (functions that return nothing)
-
-TODO
