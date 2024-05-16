@@ -66,65 +66,67 @@ Returns the opacity of layer `l` as a float ranging from 0.0 (transparent) to 1.
 ```js
 $get_frame_content(layer l, int i) -> image
 ```
-TODO
+Returns an image of the canvas contents of layer `l` at frame index `i`. If the frames of layer `l` are linked, the function will return the linked content.
 ```js
 $get_frame_index(project p) -> int
 ```
-TODO
+Returns the current frame index of the project `p` in the workspace.
 ```js
 $get_frame_count(project p) -> int
 ```
-TODO
+Returns the number of frames in the project `p`.
 ```js
 $is_anim(project p) -> bool
 ```
-TODO
+Returns `true` if the project `p` has multiple frames, `false` otherwise (i.e. only has a single frame).
 ## Tools
 ```js
 $wand(image img, int x, int y, float tolerance, bool global, bool diag) -> int[]{}
 ```
-TODO
+Returns a set of arrays of two integers that represent the pixel coordinates of the result of a wand tool operation on the image `img`. `x` and `y` represent the initial target pixel of `img` that the operation is initiated from. `tolerance` is a value ranging from 0.0 (exact match) to 1.0 (trivial) that determines how tolerant the threshold of color similarity between the target pixel and any pixel to be included is. If `global` is true, the search algorithm searches the entire canvas irrespective of adjacency and includes all pixels that comply with the tolerance. If `global` is false, inclusions must be adjacent to the initial target pixel or at least one other inclusion. If `diag` is true, adjacency is defined as cardinal adjacency + diagonal adjacency. If `diag` is false, adjacency is simply defined as cardinal adjacency. For every `int[] coord` in the return set `int[]{}`, `coord[0]` is the pixel X coordinate and `coord[1]` is the pixel Y coordinate. The searching algorithm for `$wand()` and `$fill()` can be found [here](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/tools/ToolThatSearches.java).
 ```js
 $fill(image img, color c, int x, int y, float tolerance, bool global, bool diag) -> image
 ```
-TODO
+Returns the resultant image of a fill operation applied to the image `img`. `$fill()` performs the exact same search and computation as `$wand()`. However, instead of returning a selection as a `int[]{}`, `$fill()` takes that selection and sets every pixel in that selection to the color `c` in `img`.
 ```js
 $fill_selection(image img, color c, int[]{} selection) -> image
 ```
-TODO
+Returns the resultant image of a fill operation applied to the image `img` where all the pixels in `selection` are set to `c` in `img`.
 ```js
 $fill_selection(image img, color c) -> image
 ```
-TODO
+Returns the resultant image of a fill operation applied to the image `img` where all the pixels in the current selection in the active Stipple Effect project are set to `c` in `img`.
 ## Color
 ```js
 $get_primary() -> color
 ```
-TODO
+Returns the current Stipple Effect system primary color.
 ```js
 $get_secondary() -> color
 ```
-TODO
+Returns the current Stipple Effect system secondary color.
 ```js
 $get_pal() -> color{}
 ```
-TODO
+Returns the currently selected Stipple Effect system palette as a set of its colors if one exists.
 ```js
 $has_pal() -> bool
 ```
-TODO
+Returns `true` if there is at least one palette in Stipple Effect at the time of the call, `false` otherwise.
 ```js
 $hsv(float h, float s, float v, int a) -> color
 ```
-TODO
+Returns a color built from its hue, saturation, value and alpha components. Unlike `rgb()`, which takes as arguments integer values ranging from 0 to 255, each of the HSV component arguments (`h`, `s` and `v`) is a float ranging from 0.0 to 1.0. `a`, however, is still an integer from 0 to 255.
 ```js
 $hsv(float h, float s, float v) -> color
 ```
-TODO
+Returns a color built from its hue, saturation and value components.
+
+`$hsv(h, s, v) <=> $hsv(h, s, v, 255)`
 ```js
 $hue(color c) -> float
 ```
-TODO
+Returns the hue of a color `c` as a float ranging from 0.0 to 1.0. Because hue is a circular property, a hue of 0.0 and a hue of 1.0 are identical. A hue of 0.0 is conventionally assigned to red (#FF0000, for example), while green is assigned to 1/3 (120deg) and blue is assigned to 2/3 (240deg). You can read more about hue [here](https://en.wikipedia.org/wiki/Hue#Defining_hue_in_terms_of_RGB).
 ```js
 $sat(color c) -> float
 ```
