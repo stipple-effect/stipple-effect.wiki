@@ -8,56 +8,60 @@ This represents a Stipple Effect project, which is internally represented by the
 This represents a layer of a Stipple Effect project. Internally, the `layer` type is represented by objects of the record [`LayerRep`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/util/LayerRep.java). `LayerRep` stores an immutable reference to the project that contains the layer, and to its layer index. This means that a `layer` reference in script can be "spoiled" - i.e. cease to refer to the same layer or no longer refer to a valid layer at all - if the number of layers in the project are changed, or if the order of the layers in the project is changed.
 
 # Getter functions i.e. native function call expressions
+References take the form `$func_name(args) -> return_type`.
+
 ## Project
 ```js
 $get_project() -> project
 ```
-TODO
+Returns the current active project in Stipple Effect.
 ```js
 $get_projects() -> project[]
 ```
-TODO
+Returns an array of all of the projects that are currently loaded into Stipple Effect.
 ```js
 $new_project(int w, int h) -> project
 ```
-TODO
+Creates a new project with a canvas size specified by `w` x `h` pixels, and returns its reference.
+
+**Constraints:** `w > 0 && h > 0 && w <= 800 && h <= 800`
 ## Layer
 ```js
 $get_layer() -> layer
 ```
-TODO
+Returns the current editing layer of the active project in Stipple Effect.
 ```js
 $get_layer(project p) -> layer
 ```
-TODO
+Returns the current editing layer of the project `p`.
 ```js
-$get_layer(project p, int index) -> layer
+$get_layer(project p, int i) -> layer
 ```
-TODO
+Returns the layer at layer index `i` in project `p`.
 ```js
 $get_layers(project p) -> layer[]
 ```
-TODO
+Returns an array of all the layers in project `p`, with the lowest layer at index 0.
 ```js
 $get_layer_index(project p) -> int
 ```
-TODO
+Returns the layer index of the current editing layer of project `p`.
 ```js
 $is_linked(layer l) -> bool
 ```
-TODO
+Returns `true` if the frames in layer `l` are linked, `false` otherwise.
 ```js
 $is_enabled(layer l) -> bool
 ```
-TODO
+Returns `true` if the layer `l` is enabled i.e. visible, `false` otherwise.
 ```js
 $is_opaque(layer l) -> bool
 ```
-TODO
+Returns `true` if the layer `l` has an opacity of 1.0 (represented as 255 in Stipple Effect), `false` otherwise.
 ```js
 $get_opacity(layer l) -> float
 ```
-TODO
+Returns the opacity of layer `l` as a float ranging from 0.0 (transparent) to 1.0 (opaque).
 ## Frame
 ```js
 $get_frame_content(layer l, int i) -> image
