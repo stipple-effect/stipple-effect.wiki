@@ -304,7 +304,7 @@ Swaps the current editing layer of the project `p` with the layer below it if it
 $move_layer_up(project p);
 ```
 Swaps the current editing layer of the project `p` with the layer above it if it is not the top layer in `p`.
-### `$merge_with_below()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/merge_with_layer_below.png) `$merge_with_below()`
 ```js
 $merge_with_below(project p);
 ```
