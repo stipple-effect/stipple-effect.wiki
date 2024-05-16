@@ -21,7 +21,7 @@ Returns the current active project in Stipple Effect.
 $get_projects() -> project[]
 ```
 Returns an array of all of the projects that are currently loaded into Stipple Effect.
-### `$new_project()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/new_project.png) `$new_project()`
 ```js
 $new_project(int w, int h) -> project
 ```
@@ -94,12 +94,12 @@ $is_anim(project p) -> bool
 ```
 Returns `true` if the project `p` has multiple frames, `false` otherwise (i.e. only has a single frame).
 ## Tools
-### `$wand()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/wand.png) `$wand()`
 ```js
 $wand(image img, int x, int y, float tolerance, bool global, bool diag) -> int[]{}
 ```
 Returns a set of arrays of two integers that represent the pixel coordinates of the result of a wand tool operation on the image `img`. `x` and `y` represent the initial target pixel of `img` that the operation is initiated from. `tolerance` is a value ranging from 0.0 (exact match) to 1.0 (trivial) that determines how tolerant the threshold of color similarity between the target pixel and any pixel to be included is. If `global` is true, the search algorithm searches the entire canvas irrespective of adjacency and includes all pixels that comply with the tolerance. If `global` is false, inclusions must be adjacent to the initial target pixel or at least one other inclusion. If `diag` is true, adjacency is defined as cardinal adjacency + diagonal adjacency. If `diag` is false, adjacency is simply defined as cardinal adjacency. For every `int[] coord` in the return set `int[]{}`, `coord[0]` is the pixel X coordinate and `coord[1]` is the pixel Y coordinate. The searching algorithm for `$wand()` and `$fill()` can be found [here](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/tools/ToolThatSearches.java).
-### `$fill()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/fill.png) `$fill()`
 ```js
 $fill(image img, color c, int x, int y, float tolerance, bool global, bool diag) -> image
 ```
@@ -176,17 +176,17 @@ Returns the current selection of the project `p` as a set of two-element integer
 $has_selection(project p) -> bool
 ```
 Returns `true` if the project `p` currently has a selection, `false` otherwise.
-### `$outline()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/outline.png) `$outline()`
 ```js
 $outline(int[]{} selection, int[] side_mask) -> int[]{}
 ```
 Returns the outline of the initial selection `selection` when outlined with the side mask `side_mask`. The outlining algorithm can be found [here](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/selection/Outliner.java).
-### `$single_outline()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/outline.png) `$single_outline()`
 ```js
 $single_outline(int[]{} selection, int border_px) -> int[]{}
 ```
 Returns the outline of the initial selection `selection` when outlined with the single outline side mask with a border thickness of `border_px` pixels. A single outline outlines along the cardinal directional borders of the selection only.
-### `$double_outline()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/outline.png) `$double_outline()`
 ```js
 $double_outline(int[]{} selection, int border_px) -> int[]{}
 ```
@@ -199,19 +199,19 @@ Returns the current system outline side mask. This is an eight-element integer a
 
 # Setter functions i.e. native function call statements
 ## Project
-### `$save()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/save.png) `$save()`
 ```js
 $save(project p);
 ```
 Saves the project `p` if `p` has a valid save association. That is, `p` has been assigned a folder, a file name, a valid project type for its contents (whether STIP, single PNG, GIF, etc.) and any associated metadata.
-### `$resize()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/resize.png) `$resize()`
 ```js
 $resize(project p, int w, int h);
 ```
 Resizes the project `p` with a new canvas of dimensions `w` x `h` pixels.
 
 **Constraints:** `0 < w <= 800 && 0 < h <= 800`
-### `$pad()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/pad.png) `$pad()`
 ```js
 $pad(project p, int l, int r, int t, int b);
 ```
@@ -225,22 +225,22 @@ Pads the project `p` by `l` pixels to the left, `r` pixels to the right, `t` pix
 * Let `p.h' = t + p.h + b`
 
 `0 < p.w' <= 800 && 0 < p.h' <= 800`
-### `$stitch()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/stitch_split_frames.png) `$stitch()`
 ```js
 $stitch(project p, int dim, bool horizontal);
 ```
 Stitches the frames of the project `p` together, allotting `dim` frames to every row if `horizontal` is true, or to every column if `horizontal` is false.
-### `$split_px()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/stitch_split_frames.png) `$split_px()`
 ```js
 $split_px(project p, int frm_w, int frm_h, bool horizontal, bool trunc_x, bool trunc_y);
 ```
 Splits the project `p` into frames of `frm_w` x `frm_h` pixels. If `horizontal` is true, frames are sequenced left to right, top to bottom. If `horizontal` is false, frames are sequenced top to bottom, left to right. If `trunc_x` is true, any remaining content on the X-axis will be truncated and discarded. If `trunc_x` is false and `p.w % frm_w != 0`, an additional frame is allotted for every row that is partially populated by the remaining content. `trunc_y` follows by analogy.
-### `$split()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/stitch_split_frames.png) `$split()`
 ```js
 $split(project p, int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);
 ```
 Splits the project `p` into `cols` x `rows` frames where `cols` is the number of columns and `rows` is the number of rows into which `p` is subdivided. If `horizontal` is true, frames are sequenced left to right, top to bottom. If `horizontal` is false, frames are sequenced top to bottom, left to right. If `trunc_x` is true, any remaining content on the X-axis will be truncated and discarded. If `trunc_x` is false and `p.w % cols != 0`, an additional frame is allotted for every row that is partially populated by the remaining content. In this case, the project would end up being divided into (`cols` + 1) columns rather than `cols` columns. `trunc_y` follows by analogy.
-### `$new_project()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/new_project.png) `$new_project()`
 ```js
 $new_project(int w, int h);
 ```
@@ -249,22 +249,22 @@ Creates a new project with a canvas size specified by `w` x `h` pixels, and sets
 **Constraints:** `0 < w <= 800 && 0 < h <= 800`
 
 ## Layer
-### `$link_frames()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/frames_linked.png) `$link_frames()`
 ```js
 $link_frames(layer l);
 ```
 Links the frames of the layer `l` together. This means that all of the frames in `l` will display the same image, and that changes made on any frame of layer `l` will extend to all other frames as well. The linked content will be set from the current frame index.
-### `$unlink_frames()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/frames_unlinked.png) `$unlink_frames()`
 ```js
 $unlink_frames(layer l);
 ```
 Unlinks the frames of the layer `l`. If `l` was previously linked, all its frames will still initially appear to be the same, but can now be modified independently.
-### `$disable_layer()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/layer_disabled.png) `$disable_layer()`
 ```js
 $disable_layer(layer l);
 ```
 Disables the layer `l`, i.e. makes it invisible.
-### `$enable_layer()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/layer_enabled.png) `$enable_layer()`
 ```js
 $enable_layer(layer l);
 ```
@@ -279,27 +279,27 @@ Sets the editing layer index of project `p` to `i`. Layers are ordered from the 
 
 `0 <= i < #|$get_layers(p)`
 
-### `$add_layer()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/new_layer.png) `$add_layer()`
 ```js
 $add_layer(project p);
 ```
 Adds a new layer to the project `p` directly above the current editing layer. The new layer becomes the new editing layer.
-### `$duplicate_layer()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/duplicate_layer.png) `$duplicate_layer()`
 ```js
 $duplicate_layer(project p);
 ```
 Duplicates the current editing layer of project `p` and places the duplicate directly on top of the initial layer. The duplicate layer becomes the new editing layer.
-### `$remove_layer()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/remove_layer.png) `$remove_layer()`
 ```js
 $remove_layer(project p);
 ```
 Removes the current editing layer of the project `p` if `p` has at least one other layer. If the layer to be removed is the bottommost layer, the editing layer becomes the new bottommost layer after the removal. Otherwise, the new editing layer becomes the layer below the layer that was removed.
-### `$move_layer_down()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/move_layer_down.png) `$move_layer_down()`
 ```js
 $move_layer_down(project p);
 ```
 Swaps the current editing layer of the project `p` with the layer below it if it is not the lowest layer in `p`.
-### `$move_layer_up()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/move_layer_up.png) `$move_layer_up()`
 ```js
 $move_layer_up(project p);
 ```
@@ -309,7 +309,7 @@ Swaps the current editing layer of the project `p` with the layer above it if it
 $merge_with_below(project p);
 ```
 Merges the current editing layer of the project `p` with the layer below it if the editing layer is not the lowest layer in `p`.
-### `$flatten()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/flatten.png) `$flatten()`
 ```js
 $flatten(project p);
 ```
@@ -345,27 +345,27 @@ TODO
 $set_frame_index(project p, int i);
 ```
 TODO
-### `$add_frame()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/new_frame.png) `$add_frame()`
 ```js
 $add_frame(project p);
 ```
 TODO
-### `$duplicate_frame()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/duplicate_frame.png) `$duplicate_frame()`
 ```js
 $duplicate_frame(project p);
 ```
 TODO
-### `$remove_frame()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/remove_frame.png) `$remove_frame()`
 ```js
 $remove_frame(project p);
 ```
 TODO
-### `$move_frame_back()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/move_frame_back.png) `$move_frame_back()`
 ```js
 $move_frame_back(project p);
 ```
 TODO
-### `$move_frame_forward()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/move_frame_forward.png) `$move_frame_forward()`
 ```js
 $move_frame_forward(project p);
 ```
@@ -382,7 +382,7 @@ Sets the Stipple Effect primary color to `c`.
 $set_secondary(color c);
 ```
 Sets the Stipple Effect secondary color to `c`.
-### `$new_pal()`
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/new_palette.png) `$new_pal()`
 ```js
 $new_pal(color{} cs, string name);
 ```
