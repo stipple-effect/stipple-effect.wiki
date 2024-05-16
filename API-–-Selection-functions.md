@@ -50,9 +50,7 @@ $set_selection(project p, int[]{} selection);
 ```
 Sets the current pixel selection of the project `p` to `selection`.
 
-**Constraints:**
-
-`for (int[] coord in selection) #|coord == 2`
+**Constraints:** `for (int[] coord in selection) #|coord == 2`
 
 ### `$select_all()`
 ```js
