@@ -11,14 +11,17 @@ This represents a layer of a Stipple Effect project. Internally, the `layer` typ
 References take the form `$func_name(args) -> return_type`.
 
 ## Project
+### `$get_project()`
 ```js
 $get_project() -> project
 ```
 Returns the current active project in Stipple Effect.
+### `$get_projects()`
 ```js
 $get_projects() -> project[]
 ```
 Returns an array of all of the projects that are currently loaded into Stipple Effect.
+### `$new_project()`
 ```js
 $new_project(int w, int h) -> project
 ```
@@ -26,6 +29,7 @@ Creates a new project with a canvas size specified by `w` x `h` pixels, sets it 
 
 **Constraints:** `0 < w <= 800 && 0 < h <= 800`
 ## Layer
+### `$get_layer()`
 ```js
 $get_layer() -> layer
 ```
@@ -38,64 +42,77 @@ Returns the current editing layer of the project `p`.
 $get_layer(project p, int i) -> layer
 ```
 Returns the layer at layer index `i` in project `p`.
+### `$get_layers()`
 ```js
 $get_layers(project p) -> layer[]
 ```
 Returns an array of all the layers in project `p`, with the lowest layer at index 0.
+### `$get_layer_index()`
 ```js
 $get_layer_index(project p) -> int
 ```
 Returns the layer index of the current editing layer of project `p`.
+### `$is_linked()`
 ```js
 $is_linked(layer l) -> bool
 ```
 Returns `true` if the frames in layer `l` are linked, `false` otherwise.
+### `$is_enabled()`
 ```js
 $is_enabled(layer l) -> bool
 ```
 Returns `true` if the layer `l` is enabled i.e. visible, `false` otherwise.
+### `$is_opaque()`
 ```js
 $is_opaque(layer l) -> bool
 ```
 Returns `true` if the layer `l` has an opacity of 1.0 (represented as 255 in Stipple Effect), `false` otherwise.
+### `$get_opacity()`
 ```js
 $get_opacity(layer l) -> float
 ```
 Returns the opacity of layer `l` as a float ranging from 0.0 (transparent) to 1.0 (opaque).
 ## Frame
+### `$get_frame_content()`
 ```js
 $get_frame_content(layer l, int i) -> image
 ```
 Returns an image of the canvas contents of layer `l` at frame index `i`. If the frames of layer `l` are linked, the function will return the linked content.
+### `$get_frame_index()`
 ```js
 $get_frame_index(project p) -> int
 ```
 Returns the current frame index of the project `p` in the workspace.
+### `$get_frame_count()`
 ```js
 $get_frame_count(project p) -> int
 ```
 Returns the number of frames in the project `p`.
+### `$is_anim()`
 ```js
 $is_anim(project p) -> bool
 ```
 Returns `true` if the project `p` has multiple frames, `false` otherwise (i.e. only has a single frame).
 ## Tools
+### `$wand()`
 ```js
 $wand(image img, int x, int y, float tolerance, bool global, bool diag) -> int[]{}
 ```
 Returns a set of arrays of two integers that represent the pixel coordinates of the result of a wand tool operation on the image `img`. `x` and `y` represent the initial target pixel of `img` that the operation is initiated from. `tolerance` is a value ranging from 0.0 (exact match) to 1.0 (trivial) that determines how tolerant the threshold of color similarity between the target pixel and any pixel to be included is. If `global` is true, the search algorithm searches the entire canvas irrespective of adjacency and includes all pixels that comply with the tolerance. If `global` is false, inclusions must be adjacent to the initial target pixel or at least one other inclusion. If `diag` is true, adjacency is defined as cardinal adjacency + diagonal adjacency. If `diag` is false, adjacency is simply defined as cardinal adjacency. For every `int[] coord` in the return set `int[]{}`, `coord[0]` is the pixel X coordinate and `coord[1]` is the pixel Y coordinate. The searching algorithm for `$wand()` and `$fill()` can be found [here](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/tools/ToolThatSearches.java).
+### `$fill()`
 ```js
 $fill(image img, color c, int x, int y, float tolerance, bool global, bool diag) -> image
 ```
 Returns the resultant image of a fill operation applied to the image `img`. `$fill()` performs the exact same search and computation as `$wand()`. However, instead of returning a selection as a `int[]{}`, `$fill()` takes that selection and sets every pixel in that selection to the color `c` in `img`.
-```js
-$fill_selection(image img, color c, int[]{} selection) -> image
-```
-Returns the resultant image of a fill operation applied to the image `img` where all the pixels in `selection` are set to `c` in `img`.
-```js
-$fill_selection(image img, color c) -> image
-```
-Returns the resultant image of a fill operation applied to the image `img` where all the pixels in the current selection in the active Stipple Effect project are set to `c` in `img`.
+### `$fill_selection()`
+1.  ```js
+    $fill_selection(image img, color c, int[]{} selection) -> image
+    ```
+    Returns the resultant image of a fill operation applied to the image `img` where all the pixels in `selection` are set to `c` in `img`.
+2.  ```js
+    $fill_selection(image img, color c) -> image
+    ```
+    Returns the resultant image of a fill operation applied to the image `img` where all the pixels in the current selection in the active Stipple Effect project are set to `c` in `img`.
 ## Color
 ```js
 $get_primary() -> color
