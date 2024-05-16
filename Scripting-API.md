@@ -24,7 +24,7 @@ $new_project(int w, int h) -> project
 ```
 Creates a new project with a canvas size specified by `w` x `h` pixels, sets it to be the active project in Stipple Effect, and returns its reference.
 
-**Constraints:** `w > 0 && h > 0 && w <= 800 && h <= 800`
+**Constraints:** `0 < w <= 800 && 0 < h <= 800`
 ## Layer
 ```js
 $get_layer() -> layer
@@ -176,7 +176,7 @@ $resize(project p, int w, int h);
 ```
 Resizes the project `p` with a new canvas of dimensions `w` x `h` pixels.
 
-**Constraints:** `w > 0 && h > 0 && w <= 800 && h <= 800`
+**Constraints:** `0 < w <= 800 && 0 < h <= 800`
 ```js
 $pad(project p, int l, int r, int t, int b);
 ```
@@ -189,7 +189,7 @@ Pads the project `p` by `l` pixels to the left, `r` pixels to the right, `t` pix
 * Let `p.w' = l + p.w + r`
 * Let `p.h' = t + p.h + b`
 
-`p.w' > 0 && p.h' > 0 && p.w' <= 800 && p.h' <= 800`
+`0 < p.w' <= 800 && 0 < p.h' <= 800`
 ```js
 $stitch(project p, int dim, bool horizontal);
 ```
@@ -207,11 +207,7 @@ $new_project(int w, int h);
 ```
 Creates a new project with a canvas size specified by `w` x `h` pixels, and sets it to be the active project in Stipple Effect.
 
-**Constraints:** `w > 0 && h > 0 && w <= 800 && h <= 800`
-```js
-$flatten(project p);
-```
-Flattens project `p`, compressing all of its contents down to a single layer.
+**Constraints:** `0 < w <= 800 && 0 < h <= 800`
 
 ## Layer
 ```js
@@ -237,7 +233,7 @@ Sets the editing layer index of project `p` to `i`. Layers are ordered from the 
 
 **Constraints:**
 
-`i >= 0 && i < #|$get_layers(p)`
+`0 <= i < #|$get_layers(p)`
 ```js
 $add_layer(project p);
 ```
@@ -253,19 +249,27 @@ Removes the current editing layer of the project `p` if `p` has at least one oth
 ```js
 $move_layer_down(project p);
 ```
-TODO
+Swaps the current editing layer of the project `p` with the layer below it if it is not the lowest layer in `p`.
 ```js
 $move_layer_up(project p);
 ```
-TODO
+Swaps the current editing layer of the project `p` with the layer above it if it is not the top layer in `p`.
 ```js
 $merge_with_below(project p);
 ```
-TODO
+Merges the current editing layer of the project `p` with the layer below it if the editing layer is not the lowest layer in `p`.
+```js
+$flatten(project p);
+```
+Flattens project `p`, compressing all of its contents down to a single layer.
 ```js
 $set_opacity(layer l, float opacity);
 ```
-TODO
+Sets the opacity of the layer `l` to `opacity`. Opacity ranges from 0.0 (transparent) to 1.0 (opaque).
+
+**Constraints:**
+
+`0.0 <= opacity <= 1.0`
 
 ## Frame
 ```js
