@@ -126,28 +126,28 @@ Returns a color built from its hue, saturation and value components.
 ```js
 $hue(color c) -> float
 ```
-Returns the hue of a color `c` as a float ranging from 0.0 to 1.0. Because hue is a circular property, a hue of 0.0 and a hue of 1.0 are identical. A hue of 0.0 is conventionally assigned to red (#FF0000, for example), while green is assigned to 1/3 (120deg) and blue is assigned to 2/3 (240deg). You can read more about hue [here](https://en.wikipedia.org/wiki/Hue#Defining_hue_in_terms_of_RGB).
+Returns the hue of a color `c` as a float ranging from 0.0 to 1.0. Since hue is a circular/angular property, a hue of 0.0 and a hue of 1.0 are identical. A hue of 0.0 is conventionally assigned to red ([`#ff0000`](https://en.wikipedia.org/wiki/Red), for example), while green is assigned to 1/3 (120°) and blue is assigned to 2/3 (240°). You can read more about hue [here](https://en.wikipedia.org/wiki/Hue#Defining_hue_in_terms_of_RGB).
 ```js
 $sat(color c) -> float
 ```
-TODO
+Returns the [saturation](https://en.wikipedia.org/wiki/Colorfulness#Saturation) of a color `c` as a float ranging from 0.0 to 1.0.
 ```js
 $value(color c) -> float
 ```
-TODO
+Returns the [value](https://en.wikipedia.org/wiki/HSL_and_HSV) of a color `c` as a float ranging from 0.0 to 1.0.
 ## Selection
 ```js
 $is_selected(project p, int x, int y) -> bool
 ```
-TODO
+Returns `true` if the pixel at `x`, `y` is part of the current selection in the project `p`.
 ```js
 $get_selection(project p) -> int[]{}
 ```
-TODO
+Returns the current selection of the project `p` as a set of two-element integer arrays. For every `int[] coord` in the return set `int[]{}`, `coord[0]` is the pixel X coordinate and `coord[1]` is the pixel Y coordinate.
 ```js
 $has_selection(project p) -> bool
 ```
-TODO
+Returns `true` if the project `p` currently has a selection, `false` otherwise.
 ```js
 $outline(int[]{} selection, int[] side_mask) -> int[]{}
 ```
