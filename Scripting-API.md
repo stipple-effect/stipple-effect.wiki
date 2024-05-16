@@ -420,6 +420,4 @@ $set_side_mask(int[] side_mask);
 ```
 Sets the Stipple Effect outline side mask to `side_mask`. In order, the indices in `side_mask` correspond to the following directions: `TOP`, `LEFT`, `RIGHT`, `BOTTOM`, `TL`, `TR`, `BL`, `BR`.
 
-**Constraints:**
-
-`#|side_mask == 8`
+**Constraints:** `#|side_mask == 8`
