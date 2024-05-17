@@ -15,4 +15,4 @@ This is the scripting API for _Stipple Effect_. It covers all the extensions mad
 See changes made to the API across releases [here](https://github.com/jbunke/stipple-effect/wiki/API-%E2%80%93-Changelog).
 
 ### More
-* [API examples](https://github.com/jbunke/stipple-effect/wiki/API-%E2%80%93-Examples)
+* [API examples](https://github.com/jbunke/se-script-examples)
