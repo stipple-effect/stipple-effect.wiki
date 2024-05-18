@@ -1,6 +1,6 @@
-[`< back to API overview`](https://github.com/jbunke/stipple-effect/wiki/Scripting-API)
+[`< back to API overview`](Scripting-API)
 
-If you cannot find the function you are searching for, it may be categorized as a [frame function](https://github.com/jbunke/stipple-effect/wiki/API-%E2%80%93-Frame-functions).
+If you cannot find the function you are searching for, it may be categorized as a [frame function](API-%E2%80%93-Frame-functions).
 
 ## Expressions (functions that return a value)
 

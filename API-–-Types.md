@@ -1,4 +1,4 @@
-[`< back to API overview`](https://github.com/jbunke/stipple-effect/wiki/Scripting-API)
+[`< back to API overview`](Scripting-API)
 
 ### `project`
 This represents a Stipple Effect project, which is internally represented by the [`SEContext`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/project/SEContext.java) class.

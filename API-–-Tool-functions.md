@@ -1,6 +1,6 @@
-[`< back to API overview`](https://github.com/jbunke/stipple-effect/wiki/Scripting-API)
+[`< back to API overview`](Scripting-API)
 
-If you cannot find the function you are searching for, it may be categorized as a [selection function](https://github.com/jbunke/stipple-effect/wiki/API-%E2%80%93-Selection-functions).
+If you cannot find the function you are searching for, it may be categorized as a [selection function](API-%E2%80%93-Selection-functions).
 
 ## Expressions (functions that return a value)
 

@@ -1,10 +1,10 @@
-[`< back to API overview`](https://github.com/jbunke/stipple-effect/wiki/Scripting-API)
+[`< back to API overview`](Scripting-API)
 
 If you cannot find the function you are searching for, it may be categorized as one of the following:
-* [Layer functions](https://github.com/jbunke/stipple-effect/wiki/API-%E2%80%93-Layer-functions)
-* [Frame functions](https://github.com/jbunke/stipple-effect/wiki/API-%E2%80%93-Frame-functions)
-* [Color functions](https://github.com/jbunke/stipple-effect/wiki/API-%E2%80%93-Color-functions)
-* [Selection functions](https://github.com/jbunke/stipple-effect/wiki/API-%E2%80%93-Selection-functions)
+* [Layer functions](API-%E2%80%93-Layer-functions)
+* [Frame functions](API-%E2%80%93-Frame-functions)
+* [Color functions](API-%E2%80%93-Color-functions)
+* [Selection functions](API-%E2%80%93-Selection-functions)
 
 ## Expressions (functions that return a value)
 

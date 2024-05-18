@@ -1,4 +1,4 @@
-[`< back`](https://github.com/jbunke/stipple-effect/wiki/Scripting)
+[`< back`](Scripting)
 
 ### Overview
 _Stipple Effect_ includes a preview window. The active project can be previewed in an external window outside the editing workspace. By default, the contents in the preview window are just the contents of the project. However, with **preview scripts**, the user can plug in an algorithm that modifies the project for the sake of the preview.

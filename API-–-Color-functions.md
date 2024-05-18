@@ -1,4 +1,4 @@
-[`< back to API overview`](https://github.com/jbunke/stipple-effect/wiki/Scripting-API)
+[`< back to API overview`](Scripting-API)
 
 ## Expressions (functions that return a value)
 
