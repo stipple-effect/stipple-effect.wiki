@@ -1,9 +1,9 @@
 [`< back`](Scripting)
 
 ### Overview
-_Stipple Effect_ includes a preview window. The active project can be previewed in an external window outside the editing workspace. By default, the contents in the preview window are just the contents of the project. However, with **preview scripts**, the user can plug in an algorithm that modifies the project for the sake of the preview.
+_Stipple Effect_ includes a preview window. The active project can be previewed in an external window outside the editing workspace. By default, the contents in the preview window are just the contents of the project. However, with **preview scripts**, the user can essentially supply an algorithm that modifies the project for the sake of the preview.
 
-The script is run every time that the user makes an edit. An edit to the project might be a brush stroke or a paste action. Advancing the frame index, for example, would not be considered an edit.
+The script is executed every time that the user edits the project. An edit to the project might be a brush stroke or a paste action. Advancing the frame index, for example, would not be considered an edit.
 
 The applications of preview scripts are nearly endless, and can range from simple scripts that merely preview a greyscale version of the project, to complex use cases such as this:
 
