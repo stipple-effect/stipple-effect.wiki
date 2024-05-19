@@ -11,4 +11,5 @@ _Stipple Effect_ extends _DeltaScript_ with two new types and dozens of bindings
 
 ### More on scripting in _Stipple Effect_
 
-* [API](Scripting-API) (highly recommended)
+* [API](Scripting-API)
+* [Script examples](https://github.com/jbunke/se-script-examples)

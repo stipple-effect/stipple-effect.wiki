@@ -1,3 +1,5 @@
+[`< back`](Scripting)
+
 This is the scripting API (application programming interface) for _Stipple Effect_. It covers all the extensions made to the [_DeltaScript_ base language](https://github.com/jbunke/delta-time/wiki/DeltaScript) for _Stipple Effect_, including types and additional native functions.
 
 ### Content
@@ -13,6 +15,3 @@ This is the scripting API (application programming interface) for _Stipple Effec
 ### Changelog
 
 See changes made to the API across releases [here](API-%E2%80%93-Changelog).
-
-### More
-* [API examples](https://github.com/jbunke/se-script-examples)
