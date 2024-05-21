@@ -20,7 +20,7 @@ This is one of countless examples of how automation scripts can accelerate work 
 
 Automation scripts must have no parameters and return nothing. Thus, the head function of an automation script should be of the following form:
 ```js
-() -> {
+() {
     // contents here...
 }
 ```
