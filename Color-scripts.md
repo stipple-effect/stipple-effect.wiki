@@ -1,15 +1,18 @@
 [`< back`](Scripting)
 
 ### Overview
-TODO
+Color scripts are used to defined custom color action behaviour. Examples of color actions in _Stipple Effect_ are HSV level shifting and palettization. These target a scope of the project, whether it be a layer, the selection, a frame, the layer-frame, or the entire project, and then apply a transformation to the colors of the pixels in the targeted scope. Executing a color script is a more generalized framework of this behaviour, whereby users can programmatically specify the input to output color mapping.
 
 Example:
 ```js
 (~ color c -> color) {
-    // TODO - greyscale
+    ~ int total = c.r + c.g + c.b;
+    ~ int avg = total / 3;
+
+    return rgb(avg, avg, avg, c.a);
 }
 ```
-Explanation: TODO
+This script takes the input color `c` and returns a shade of grey (or black or white in extreme cases) with the same lightness as `c`.
 
 ### Contract
 

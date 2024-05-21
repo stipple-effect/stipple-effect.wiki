@@ -4,6 +4,7 @@ Users can write scripts for the following contexts:
 
 * [Automation](Automation-scripts)
 * [Previews](Preview-scripts)
+* [Color transformation](Color-scripts)
 
  Each of these categories of scripts has a **contract** that scripts must comply with in order to be executable.
 
