@@ -7,8 +7,8 @@ This is the scripting API (application programming interface) for _Stipple Effec
 
 ### Content
 * [Types](API-%E2%80%93-Types)
-* [Global namespace](Global-namespace)
-* [`color` extension](API-%E2%80%93-Color-functions)
+* [Global namespace](API-%E2%80%93-Global-namespace)
+* [`color` extension](API-%E2%80%93-color-extension)
 <!--
 * Functions
   * [Project functions](API-%E2%80%93-Project-functions)
