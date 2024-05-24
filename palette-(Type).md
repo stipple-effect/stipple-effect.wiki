@@ -6,10 +6,7 @@ This represents a Stipple Effect palette, which is internally represented by the
 These following definitions use the arbitrary palette `P` as their scope.
 
 ## Properties
-Form:
-```js
-P.property_name -> property_type
-```
+Form: `P.property_name -> property_type`
 
 ### `mutable`
 ```js
@@ -20,10 +17,7 @@ Returns `true` if `P` is a mutable palette, `false` otherwise. Mutable palettes 
 ## Typed functions
 Typed functions are the functions of `palette` that return a value.
 
-Form:
-```js
-P.func_name(parameters) -> return_type
-```
+Form: `P.func_name(parameters) -> return_type`
 
 <!-- TODO -->
 ### `TODO`
@@ -35,10 +29,7 @@ Returns TODO.
 ## Void functions
 Void functions are the functions of `palette` that return nothing.
 
-Form:
-```js
-P.func_name(parameters);
-```
+Form: `P.func_name(parameters);`
 
 <!-- TODO -->
 ### `TODO`

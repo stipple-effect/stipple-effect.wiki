@@ -6,10 +6,7 @@ This represents a layer of a Stipple Effect project. Internally, the `layer` typ
 These following definitions use the arbitrary layer `L` as their scope.
 
 ## Properties
-Form:
-```js
-L.property_name -> property_type
-```
+Form: `L.property_name -> property_type`
 
 ### `index`
 ```js
@@ -26,10 +23,7 @@ Returns the `project` to which `L` belongs.
 ## Typed functions
 Typed functions are the functions of `layer` that return a value.
 
-Form:
-```js
-L.func_name(parameters) -> return_type
-```
+Form: `L.func_name(parameters) -> return_type`
 
 ### `is_linked`
 ```js
@@ -64,10 +58,7 @@ Returns an image of the canvas contents of layer `L` at frame index `i`. If the 
 ## Void functions
 Void functions are the functions of `layer` that return nothing.
 
-Form:
-```js
-L.func_name(parameters);
-```
+Form: `L.func_name(parameters);`
 
 ### `set_opacity`
 ```js

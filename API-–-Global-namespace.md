@@ -68,6 +68,32 @@ Returns `true` if there is at least one palette in Stipple Effect at the time of
 
     `$SE.hsv(h, s, v) <=> $SE.hsv(h, s, v, 255)`
 
+## Outline functions
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/outline.png) `outline`
+```js
+$SE.outline(int[]{} selection, int[] side_mask) -> int[]{}
+```
+Returns the outline of the initial selection `selection` when outlined with the side mask `side_mask`. The outlining algorithm can be found [here](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/selection/Outliner.java).
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/outline.png) `single_outline`
+```js
+$SE.single_outline(int[]{} selection, int border_px) -> int[]{}
+```
+Returns the outline of the initial selection `selection` when outlined with the single outline side mask with a border thickness of `border_px` pixels. A single outline outlines along the cardinal directional borders of the selection only.
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/outline.png) `double_outline`
+```js
+$SE.double_outline(int[]{} selection, int border_px) -> int[]{}
+```
+Returns the outline of the initial selection `selection` when outlined with the double outline side mask with a border thickness of `border_px` pixels. A double outline outlines along the cardinal directional borders of the selection as well as the diagonal borders.
+
+### `get_side_mask`
+```js
+$SE.get_side_mask() -> int[]
+```
+Returns the current system outline side mask. This is an eight-element integer array. In order, the indices correspond to the following directions: `TOP`, `LEFT`, `RIGHT`, `BOTTOM`, `TL`, `TR`, `BL`, `BR`.
+
 ## Tool functions
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/wand.png) `wand`
@@ -126,3 +152,13 @@ Sets the Stipple Effect secondary color to `c`.
 $SE.new_pal(color{} cs, string name);
 ```
 Creates a new palette in Stipple Effect from the set of colors `cs` with the name `name`.
+
+## Outline functions
+
+### `set_side_mask`
+```js
+$SE.set_side_mask(int[] side_mask);
+```
+Sets the Stipple Effect outline side mask to `side_mask`. In order, the indices in `side_mask` correspond to the following directions: `TOP`, `LEFT`, `RIGHT`, `BOTTOM`, `TL`, `TR`, `BL`, `BR`.
+
+**Constraints:** `#|side_mask == 8`
