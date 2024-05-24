@@ -77,4 +77,4 @@ Swaps the current active frame of the project `p` with the frame before it if it
 ```js
 $move_frame_forward(project p);
 ```
-Swaps the current active frame of the project `p` with the layer after it if it is not the last frame in `p`.
+Swaps the current active frame of the project `p` with the frame after it if it is not the last frame in `p`.
