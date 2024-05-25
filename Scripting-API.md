@@ -1,8 +1,5 @@
 [`< back to Scripting overview`](Scripting)
 
-<!-- TODO - remove -->
-**Note: The API is undergoing an extensive redesign and the documentation is currently in flux. Please do not rely on the documentation for scripting until this note is removed.**
-
 This is the scripting API (application programming interface) for _Stipple Effect_. It covers all the extensions made to the [_DeltaScript_ base language](https://github.com/jbunke/delta-time/wiki/DeltaScript) for _Stipple Effect_, including types and additional native functions.
 
 ### Content
