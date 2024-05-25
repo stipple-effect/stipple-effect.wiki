@@ -132,6 +132,61 @@ P.split(int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);
 ```
 Splits the project `P` into `cols` x `rows` frames where `cols` is the number of columns and `rows` is the number of rows into which `P` is subdivided. If `horizontal` is true, frames are sequenced left to right, top to bottom. If `horizontal` is false, frames are sequenced top to bottom, left to right. If `trunc_x` is true, any remaining content on the X-axis will be truncated and discarded. If `trunc_x` is false and `P.w % cols != 0`, an additional frame is allotted for every row that is partially populated by the remaining content. In this case, the project would end up being divided into (`cols` + 1) columns rather than `cols` columns. `trunc_y` follows by analogy.
 
+<!-- color actions -->
+## Color actions
+
+For the following functions, `scope` is an enumeration with the following values:
+
+```js
+0: SELECTION
+1: PROJECT
+2: LAYER_FRAME
+3: LAYER
+4: FRAME
+```
+
+A value outside of this range will result in a runtime error.
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/palettize.png) `palettize`
+```js
+P.palettize(palette pal, int scope, bool ignore_disabled);
+```
+Maps the colors of the pixels in the scope `scope` in the project `P` to their nearest color in the palette `pal`.
+
+The flag `ignore_disabled` will ignore invisible layers from the palettization iff it is `true`.
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/contents_to_palette.png) `extract_to_pal`
+```js
+P.extract_to_pal(palette pal, int scope, bool ignore_disabled);
+```
+Extracts the colors of the pixels in the scope `scope` in the project `P` to the palette `pal`.
+
+The flag `ignore_disabled` will ignore invisible layers from the color extraction iff it is `true`.
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/hsv_shift.png) `hsv_shift`
+```js
+P.hsv_shift(int scope, bool ignore_disabled, int h_shift, float s_shift, float v_shift);
+```
+Shifts the HSV levels of the pixels in the scope `scope` in the project `P` by the shift values `h_shift`, `s_shift` and `v_shift`.
+
+`h_shift` ranges from `-180` to `180`, where `0` is no change.
+
+`s_shift` is a multiplier that ranges from `0.0` to `50.0`, where `1.0` is no change.
+
+`v_shift` is a multiplier that ranges from `0.0` to `50.0`, where `1.0` is no change.
+
+The flag `ignore_disabled` will ignore invisible layers from the HSV shift iff it is `true`.
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/color_script.png) `color_script`
+```js
+P.color_script(int scope, bool ignore_disabled, string script_path);
+```
+Runs a color script from the file path `script_path` that modifies the colors of the pixels in the scope `scope` in the project `P`.
+
+The flag `ignore_disabled` will ignore invisible layers from the color script execution iff it is `true`.
+
+The imported color script must comply with the color script contract; that is to say, it must take a single color as a parameter and return a color. Importing an invalid script or a script with semantic errors will result in a runtime error.
+
 <!-- from frames -->
 ## Frame actions
 

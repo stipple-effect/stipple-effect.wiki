@@ -13,27 +13,3 @@ Form: `P.property_name -> property_type`
 P.mutable -> bool
 ```
 Returns `true` if `P` is a mutable palette, `false` otherwise. Mutable palettes can be renamed and have colors added to and removed from them.
-
-## Typed functions
-Typed functions are the functions of `palette` that return a value.
-
-Form: `P.func_name(parameters) -> return_type`
-
-<!-- TODO -->
-### `TODO`
-```js
-P.TODO(parameters) -> type
-```
-Returns TODO.
-
-## Void functions
-Void functions are the functions of `palette` that return nothing.
-
-Form: `P.func_name(parameters);`
-
-<!-- TODO -->
-### `TODO`
-```js
-P.TODO(parameters);
-```
-Does TODO.
