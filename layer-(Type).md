@@ -60,6 +60,31 @@ Void functions are the functions of `layer` that return nothing.
 
 Form: `L.func_name(parameters);`
 
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/frames_linked.png) `link_frames`
+```js
+L.link_frames();
+```
+Links the frames of the layer `L` together. This means that all of the frames in `L` will display the same image, and that changes made on any frame of layer `L` will extend to all other frames as well. The linked content will be set from the current frame index.
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/frames_unlinked.png) `unlink_frames`
+```js
+L.unlink_frames();
+```
+Unlinks the frames of the layer `L`. If `L` was previously linked, all its frames will still initially appear to be the same, but can now be modified independently.
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/layer_disabled.png) `disable_layer`
+```js
+L.disable_layer();
+```
+Disables the layer `L`, i.e. makes it invisible.
+
+### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/layer_enabled.png) `enable_layer`
+```js
+L.enable_layer();
+```
+Enables the layer `L`, i.e. makes it visible.
+
+
 ### `set_opacity`
 ```js
 L.set_opacity(float opacity);
