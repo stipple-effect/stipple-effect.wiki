@@ -145,27 +145,29 @@ For the following functions, `scope` is an enumeration with the following values
 4: FRAME
 ```
 
-A value outside of this range will result in a runtime error.
+A `scope` value outside of this range will result in a runtime error.
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/palettize.png) `palettize`
 ```js
-P.palettize(palette pal, int scope, bool ignore_disabled);
+P.palettize(palette pal, int scope, bool include_disabled);
 ```
 Maps the colors of the pixels in the scope `scope` in the project `P` to their nearest color in the palette `pal`.
 
-The flag `ignore_disabled` will ignore invisible layers from the palettization iff it is `true`.
+The flag `include_disabled` will include invisible layers in the palettization iff it is `true` and the scope contains multiple layers (`PROJECT` or `FRAME`).
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/contents_to_palette.png) `extract_to_pal`
 ```js
-P.extract_to_pal(palette pal, int scope, bool ignore_disabled);
+P.extract_to_pal(palette pal, int scope, bool include_disabled);
 ```
 Extracts the colors of the pixels in the scope `scope` in the project `P` to the palette `pal`.
 
-The flag `ignore_disabled` will ignore invisible layers from the color extraction iff it is `true`.
+The flag `include_disabled` will include invisible layers in the color extraction iff it is `true` and the scope contains multiple layers (`PROJECT` or `FRAME`).
+
+**Constraints**: `pal.mutable`
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/hsv_shift.png) `hsv_shift`
 ```js
-P.hsv_shift(int scope, bool ignore_disabled, int h_shift, float s_shift, float v_shift);
+P.hsv_shift(int scope, bool include_disabled, int h_shift, float s_shift, float v_shift);
 ```
 Shifts the HSV levels of the pixels in the scope `scope` in the project `P` by the shift values `h_shift`, `s_shift` and `v_shift`.
 
@@ -175,15 +177,15 @@ Shifts the HSV levels of the pixels in the scope `scope` in the project `P` by t
 
 `v_shift` is a multiplier that ranges from `0.0` to `50.0`, where `1.0` is no change.
 
-The flag `ignore_disabled` will ignore invisible layers from the HSV shift iff it is `true`.
+The flag `include_disabled` will include invisible layers in the HSV shift iff it is `true` and the scope contains multiple layers (`PROJECT` or `FRAME`).
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/color_script.png) `color_script`
 ```js
-P.color_script(int scope, bool ignore_disabled, string script_path);
+P.color_script(int scope, bool include_disabled, string script_path);
 ```
 Runs a color script from the file path `script_path` that modifies the colors of the pixels in the scope `scope` in the project `P`.
 
-The flag `ignore_disabled` will ignore invisible layers from the color script execution iff it is `true`.
+The flag `include_disabled` will include invisible layers in the color script execution iff it is `true` and the scope contains multiple layers (`PROJECT` or `FRAME`).
 
 The imported color script must comply with the color script contract; that is to say, it must take a single color as a parameter and return a color. Importing an invalid script or a script with semantic errors will result in a runtime error.
 
