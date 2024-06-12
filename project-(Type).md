@@ -19,6 +19,18 @@ P.get_frame_index() -> int
 ```
 Returns the current frame index of the project `P`.
 
+### `get_frame_duration`
+```js
+P.get_frame_duration(int i) -> float
+```
+Returns the duration of the frame at frame index `i` in the project `P` as a multiple of the duration of a standard frame (relative to the playback frame rate). For example, a frame that is to be displayed for twice as long as a standard frame will return `2.0`.
+
+### `get_frame_durations`
+```js
+P.get_frame_durations() -> float[]
+```
+Returns the durations of the frames in the project `P` as an array of `float`. The value at each index in the array represents the relative duration of the frame with the equivalent frame index in `P`.
+
 ### `get_frame_count`
 ```js
 P.get_frame_count() -> int
@@ -138,54 +150,61 @@ Splits the project `P` into `cols` x `rows` frames where `cols` is the number of
 For the following functions, `scope` is an enumeration with the following values:
 
 ```js
-0: SELECTION
-1: PROJECT
-2: LAYER_FRAME
-3: LAYER
-4: FRAME
+0: PROJECT
+1: LAYER
+2: FRAME
+3: LAYER_FRAME
 ```
 
 A `scope` value outside of this range will result in a runtime error.
 
+The flag `include_disabled` will include disabled/invisible layers in the operation iff it is `true` and the scope contains multiple layers (`PROJECT` or `FRAME`).
+
+The flag `ignore_selection` will apply the operation to the entire canvas if it is `true` or if the project has no selection. If `ignore_selection` is false and the project has a selection, the operation will only be applied to the pixels in the selection.
+
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/palettize.png) `palettize`
 ```js
-P.palettize(palette pal, int scope, bool include_disabled);
+P.palettize(palette pal, int scope, bool include_disabled, bool ignore_selection);
 ```
 Maps the colors of the pixels in the scope `scope` in the project `P` to their nearest color in the palette `pal`.
 
-The flag `include_disabled` will include invisible layers in the palettization iff it is `true` and the scope contains multiple layers (`PROJECT` or `FRAME`).
+See [above](#color-actions) for details about `scope` and the flags `include_disabled` and `ignore_selection`.
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/contents_to_palette.png) `extract_to_pal`
 ```js
-P.extract_to_pal(palette pal, int scope, bool include_disabled);
+P.extract_to_pal(palette pal, int scope, bool include_disabled, bool ignore_selection);
 ```
 Extracts the colors of the pixels in the scope `scope` in the project `P` to the palette `pal`.
 
-The flag `include_disabled` will include invisible layers in the color extraction iff it is `true` and the scope contains multiple layers (`PROJECT` or `FRAME`).
+See [above](#color-actions) for details about `scope` and the flags `include_disabled` and `ignore_selection`.
 
 **Constraints**: `pal.mutable`
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/hsv_shift.png) `hsv_shift`
 ```js
-P.hsv_shift(int scope, bool include_disabled, int h_shift, float s_shift, float v_shift);
+P.hsv_shift(int scope, bool include_disabled, bool ignore_selection, int h_shift, N s_shift, N v_shift);
 ```
-Shifts the HSV levels of the pixels in the scope `scope` in the project `P` by the shift values `h_shift`, `s_shift` and `v_shift`.
+Shifts the HSV levels of the pixels in the scope `scope` in the project `P` by the shift values `h_shift`, `s_shift` and `v_shift`. The type `N` represents a numeric type: either an `int` or a `float`.
 
 `h_shift` ranges from `-180` to `180`, where `0` is no change.
 
-`s_shift` is a multiplier that ranges from `0.0` to `50.0`, where `1.0` is no change.
+`s_shift` can be either an `int` or a `float`:
+* As an `int`, it represents a shift that ranges from `-255` to `255`, where `0` is no change. The resulting value (`s + s_shift`) will be clamped between `0` and `255`.
+* As a `float`, it represents a scale factor that ranges from `0.0` to `50.0`, where `1.0` is no change.
 
-`v_shift` is a multiplier that ranges from `0.0` to `50.0`, where `1.0` is no change.
+`v_shift` can be either an `int` or a `float`:
+* As an `int`, it represents a shift that ranges from `-255` to `255`, where `0` is no change. The resulting value (`v + v_shift`) will be clamped between `0` and `255`.
+* As a `float`, it represents a scale factor that ranges from `0.0` to `50.0`, where `1.0` is no change.
 
-The flag `include_disabled` will include invisible layers in the HSV shift iff it is `true` and the scope contains multiple layers (`PROJECT` or `FRAME`).
+See [above](#color-actions) for details about `scope` and the flags `include_disabled` and `ignore_selection`.
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/color_script.png) `color_script`
 ```js
-P.color_script(int scope, bool include_disabled, string script_path);
+P.color_script(int scope, bool include_disabled, bool ignore_selection, string script_path);
 ```
 Runs a color script from the file path `script_path` that modifies the colors of the pixels in the scope `scope` in the project `P`.
 
-The flag `include_disabled` will include invisible layers in the color script execution iff it is `true` and the scope contains multiple layers (`PROJECT` or `FRAME`).
+See [above](#color-actions) for details about `scope` and the flags `include_disabled` and `ignore_selection`.
 
 The imported color script must comply with the color script contract; that is to say, it must take a single color as a parameter and return a color. Importing an invalid script or a script with semantic errors will result in a runtime error.
 
@@ -199,6 +218,14 @@ P.set_frame_index(int i);
 Sets the active frame index of the project `P` to `i`.
 
 **Constraints:** `0 <= i < P.get_frame_count()`
+
+### `set_frame_duration`
+```js
+P.set_frame_duration(int i, float frame_duration);
+```
+Sets the frame duration of the frame at frame index `i` in the project `P` to `frame_duration`. This value represents how long a frame should be displayed relative to a standard frame, which has a frame duration of `1.0`.
+
+**Constraints:** `0 <= i < P.get_frame_count() && 0.1 <= frame_duration <= 20.0`
 
 ### ![](https://raw.githubusercontent.com/jbunke/stipple-effect/master/res/icons/new_frame.png) `add_frame`
 ```js
