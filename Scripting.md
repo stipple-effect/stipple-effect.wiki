@@ -14,3 +14,4 @@ _Stipple Effect_ extends _DeltaScript_ with two new types and dozens of bindings
 
 * [API](Scripting-API)
 * [Script examples](https://github.com/jbunke/se-script-examples)
+* [*DeltaScript for Stipple Effect* - VS Code syntax highlighting extension](https://marketplace.visualstudio.com/items?itemName=jordanbunke.deltascript-for-stipple-effect)
