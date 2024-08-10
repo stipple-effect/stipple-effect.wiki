@@ -5,15 +5,6 @@ This represents a Stipple Effect palette, which is internally represented by the
 
 These following definitions use the arbitrary palette `P` as their scope.
 
-## Properties
-Form: `P.property_name -> property_type`
-
-### `mutable`
-```js
-P.mutable -> bool
-```
-Returns `true` if `P` is a mutable palette, `false` otherwise. Mutable palettes can be renamed and have colors added to and removed from them.
-
 ## Typed functions
 Typed functions are the functions of `palette` that return a value.
 

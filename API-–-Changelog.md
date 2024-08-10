@@ -1,5 +1,15 @@
 [`< back to API overview`](Scripting-API)
 
+## 1.1.0
+
+### Removed:
+
+* Removed the property `mutable` of the type `palette`
+
+### Changed:
+
+* API references to `LAYER-FRAME` have been renamed to `CEL`; no changed behaviour
+
 ## 0.5.0
 
 ### Added:

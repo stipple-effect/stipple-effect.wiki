@@ -153,7 +153,7 @@ For the following functions, `scope` is an enumeration with the following values
 0: PROJECT
 1: LAYER
 2: FRAME
-3: LAYER_FRAME
+3: CEL
 ```
 
 A `scope` value outside of this range will result in a runtime error.
