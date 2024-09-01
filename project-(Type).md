@@ -142,7 +142,7 @@ Splits the project `P` into frames of `frm_w` x `frm_h` pixels. If `horizontal` 
 ```js
 P.split(int cols, int rows, bool horizontal, bool trunc_x, bool trunc_y);
 ```
-Splits the project `P` into `cols` x `rows` frames where `cols` is the number of columns and `rows` is the number of rows into which `P` is subdivided. If `horizontal` is true, frames are sequenced left to right, top to bottom. If `horizontal` is false, frames are sequenced top to bottom, left to right. If `trunc_x` is true, any remaining content on the X-axis will be truncated and discarded. If `trunc_x` is false and `P.w % cols != 0`, an additional frame is allotted for every row that is partially populated by the remaining content. In this case, the project would end up being divided into (`cols` + 1) columns rather than `cols` columns. `trunc_y` follows by analogy.
+Splits the project `P` into `cols` x `rows` frames where `cols` is the number of columns and `rows` is the number of rows into which `P` is subdivided. If `horizontal` is true, frames are sequenced left to right, top to bottom. If `horizontal` is false, frames are sequenced top to bottom, left to right. If `trunc_x` is true, any remaining content on the X-axis will be truncated and discarded. If `trunc_x` is false and `P.w % cols != 0`, an additional frame is allotted for every row that is partially populated by the remaining content. In this case, the project would end up being divided into `cols + 1` columns rather than `cols` columns. `trunc_y` follows by analogy.
 
 <!-- color actions -->
 ## Color actions
