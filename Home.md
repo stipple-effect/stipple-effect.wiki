@@ -1,7 +1,1 @@
-**(Under construction)**
-
-_Stipple Effect_ is an image editor designed for creating and animating pixel art.
-
-* About
-* Features
-* [Scripting](Scripting)
+The Stipple Effect [documentation](https://github.com/jbunke/se-docs) and [API](https://github.com/jbunke/se-api) have been moved to their own dedicated repositories!
